@@ -2,20 +2,22 @@
 
 Hub público, em português europeu, com corretoras reguladas na UE/CMVM, as 18 marcas ativas licenciadas pelo SRIJ e ferramentas oficiais de verificação.
 
+A página `/br/` é a versão em português do Brasil, com corretoras reguladas pela CVM/B3, plataformas de acesso a ativos no exterior e ferramentas oficiais. Enquanto a MP 1.394/2026 estiver em vigor, essa página não lista casas de apostas.
+
 ## Contacto
 
 O email público está em `src/data/site.ts`, no campo `contactEmail`.
 
 ## Links de afiliado
 
-Todos os destinos estão em `src/data/entities.ts`.
+Os destinos de Portugal estão em `src/data/entities.ts`. Os destinos do Brasil estão em `src/data/br-entities.ts`.
 
-1. Abra esse ficheiro.
+1. Abra o ficheiro da página correspondente.
 2. Encontre a entidade.
 3. Cole o link aprovado no campo `affiliateUrl`.
 4. Guarde.
 
-Se `affiliateUrl` estiver vazio, o botão usa `officialUrl`. Os links da CMVM e do SRIJ devem ficar sem afiliação.
+Se `affiliateUrl` estiver vazio, o botão usa `officialUrl`. Os links da CMVM, do SRIJ, da CVM, do Banco Central e da SPA devem ficar sem afiliação.
 
 ## Desenvolvimento
 
