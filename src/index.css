@@ -177,6 +177,41 @@ a {
   white-space: nowrap;
 }
 
+.header-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.locale-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.locale-switch a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.locale-switch a[aria-current="page"] {
+  color: var(--heading);
+}
+
+.locale-switch a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
 .hero {
   padding: 28px 0 8px;
 }
@@ -232,6 +267,73 @@ h1 {
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   border-left: 3px solid var(--amber);
+}
+
+.notice-legal {
+  border-left-color: var(--red);
+}
+
+.notice a {
+  color: var(--heading);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.search-label {
+  display: block;
+  margin: 22px 0 8px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.search-field {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--heading);
+  font: inherit;
+}
+
+.search-field::placeholder {
+  color: var(--muted);
+}
+
+.search-field:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.empty-results {
+  margin: 20px 0 0;
+  color: var(--muted);
+}
+
+.faq-list {
+  display: grid;
+  gap: 12px;
+}
+
+.faq-item {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.faq-item h3 {
+  margin: 0 0 8px;
+  font-size: 1.02rem;
+}
+
+.faq-item p {
+  margin: 0;
+  line-height: 1.55;
 }
 
 .notice-kicker,
@@ -477,6 +579,10 @@ h1 {
   .brand-name {
     font-size: 0.7rem;
     letter-spacing: 0.08em;
+  }
+
+  .header-meta {
+    gap: 8px;
   }
 }
 

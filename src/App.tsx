@@ -10,6 +10,7 @@ import {
   type Entity,
 } from "./data/entities";
 import { contactMailto, site } from "./data/site";
+import { LocaleSwitch } from "./LocaleSwitch";
 
 type FilterId = "todas" | CategoryId;
 
@@ -97,7 +98,10 @@ function App() {
             <BrandMark />
             <span className="brand-name">Veredito Financeiro</span>
           </a>
-          <p className="handle">@vereditofinanceiro</p>
+          <div className="header-meta">
+            <LocaleSwitch current="pt" />
+            <p className="handle">@vereditofinanceiro</p>
+          </div>
         </div>
       </header>
 
