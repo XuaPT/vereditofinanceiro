@@ -1,23 +1,20 @@
 import { brVerdicts } from "../data/verdicts-br";
+import { enVerdicts } from "../data/verdicts-en";
 import { ptVerdicts } from "../data/verdicts-pt";
 import type { Verdict, VerdictLocale } from "../data/verdicts";
 import { verdictIndexPath } from "../data/verdicts";
 import { copyFor } from "./copy";
-import { EnVerdictsComingSoonCard } from "./EnVerdictsComingSoon";
 import { VerdictCard } from "./VerdictCard";
 
 function latestFor(locale: VerdictLocale): Verdict[] {
-  if (locale === "br") {
-    return [...brVerdicts].sort((a, b) => b.order - a.order).slice(0, 3);
-  }
-  return [...ptVerdicts].sort((a, b) => b.order - a.order).slice(0, 3);
+  const source =
+    locale === "br" ? brVerdicts : locale === "en" ? enVerdicts : ptVerdicts;
+  return [...source]
+    .sort((a, b) => b.dateIso.localeCompare(a.dateIso) || b.order - a.order)
+    .slice(0, 3);
 }
 
 export function LatestVerdicts({ locale }: { locale: VerdictLocale }) {
-  if (locale === "en") {
-    return <EnVerdictsComingSoonCard />;
-  }
-
   const copy = copyFor(locale);
   const items = latestFor(locale);
 

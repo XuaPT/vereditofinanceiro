@@ -1,7 +1,15 @@
 export type VerdictLocale = "pt" | "br" | "en";
 export type VerdictCategory = "apostas" | "trading";
 export type VerdictSeal = "green" | "yellow" | "red";
-export type VerdictCountry = "Portugal" | "Brasil" | "Brazil";
+export type VerdictCountry =
+  | "Portugal"
+  | "Brasil"
+  | "Brazil"
+  | "UK"
+  | "USA"
+  | "Spain"
+  | "Australia"
+  | "USA/Canada";
 
 export type VerdictBlock = {
   type: "p" | "li";
@@ -33,6 +41,7 @@ export type Verdict = {
   sourcesFromSlides: boolean;
   originalLanguage: string;
   country: VerdictCountry;
+  regulator?: string;
 };
 
 export function sealFor(index: number): VerdictSeal {
@@ -52,9 +61,7 @@ export function verdictPath(locale: VerdictLocale, verdict: Verdict): string {
   if (locale === "br") {
     return `/br/vereditos/${verdict.slug}/`;
   }
-  const prefix = verdict.country === "Brasil" || verdict.country === "Brazil" ? "br" : "pt";
-  const slug = verdict.slug.replace(/^(pt|br)-/, "");
-  return `/en/verdicts/${prefix}-${slug}/`;
+  return `/en/verdicts/${verdict.slug}/`;
 }
 
 export function verdictIndexPath(locale: VerdictLocale): string {

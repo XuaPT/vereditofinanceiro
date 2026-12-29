@@ -31,6 +31,12 @@ export function VerdictCard({
       <div className="verdict-card-body">
         <div className="verdict-card-tags">
           <span className="verdict-tag">{copy.category[verdict.category]}</span>
+          {locale === "en" ? (
+            <span className="verdict-tag">{verdict.country}</span>
+          ) : null}
+          {verdict.regulator ? (
+            <span className="verdict-tag">{verdict.regulator}</span>
+          ) : null}
           <span className="verdict-date">{verdict.date}</span>
         </div>
         <h2>{verdict.title}</h2>
