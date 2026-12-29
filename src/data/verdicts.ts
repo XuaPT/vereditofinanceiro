@@ -54,6 +54,10 @@ export type Verdict = {
   officialUrl?: string;
   hideIndex?: boolean;
   criteria?: VerdictCriterion[];
+  /** Display name used to sort the Casa legal list. */
+  listName?: string;
+  /** Factual status note shown on the operator page, taken from the slides. */
+  notice?: string;
 };
 
 export function sealFor(index: number): VerdictSeal {

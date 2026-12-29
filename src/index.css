@@ -870,6 +870,16 @@ h1 {
   text-underline-offset: 3px;
 }
 
+.casa-legal-notice {
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.casa-legal-notice p {
+  margin: 0;
+  color: var(--heading);
+  font-weight: 650;
+}
+
 .casa-legal-official {
   margin: 16px 0;
 }

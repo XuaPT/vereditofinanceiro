@@ -18,6 +18,15 @@ export function VerdictIndexPage({
 }) {
   const copy = copyFor(locale);
   const [filter, setFilter] = useState<FilterId>("all");
+  const [casaFilter, setCasaFilter] = useState<"all" | "green" | "yellow">("all");
+  const casaLegalVisible = useMemo(() => {
+    const guide = casaLegalVerdicts.filter((item) => item.hideIndex);
+    const operators = casaLegalVerdicts
+      .filter((item) => !item.hideIndex)
+      .filter((item) => casaFilter === "all" || item.seal === casaFilter)
+      .sort((a, b) => (a.listName || a.title).localeCompare(b.listName || b.title, "pt"));
+    return casaFilter === "all" ? [...guide, ...operators] : operators;
+  }, [casaFilter]);
   const visible = useMemo(
     () =>
       filter === "all"
@@ -51,8 +60,28 @@ export function VerdictIndexPage({
               SRIJ
             </a>
           </p>
+          <div className="filters" role="tablist" aria-label="Filtrar Casa legal à lupa">
+            {(
+              [
+                ["all", "Todos"],
+                ["green", "Verde"],
+                ["yellow", "Amarelo"],
+              ] as const
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={casaFilter === id}
+                className={casaFilter === id ? "filter is-active" : "filter"}
+                onClick={() => setCasaFilter(id)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
           <div className="verdict-grid">
-            {casaLegalVerdicts.map((verdict) => (
+            {casaLegalVisible.map((verdict) => (
               <VerdictCard key={verdict.slug} verdict={verdict} locale="pt" />
             ))}
           </div>

@@ -74,6 +74,12 @@ export function VerdictDetailPage({
         </p>
       ) : null}
 
+      {verdict.notice ? (
+        <aside className="notice casa-legal-notice" aria-label="Nota de estado">
+          <p>{verdict.notice}</p>
+        </aside>
+      ) : null}
+
       {verdict.officialUrl ? (
         <div className="casa-legal-official">
           <a

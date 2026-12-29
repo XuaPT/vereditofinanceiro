@@ -68,6 +68,65 @@ META = {
     },
 }
 
+# Official domains taken from each folder's fontes.md. Moosh has no Site oficial button.
+OFFICIAL = {
+    "888-lupa": "https://www.888.pt/",
+    "bacanaplay-lupa": "https://www.bacanaplay.pt/",
+    "bwin-lupa": "https://www.bwin.pt/",
+    "casino-portugal-lupa": "https://www.casinoportugal.pt/",
+    "casino-solverde-lupa": "https://www.solverde.pt/",
+    "esconline-lupa": "https://www.estorilsolcasinos.pt/",
+    "goldenpark-lupa": "https://www.goldenpark.pt/",
+    "lebull-lupa": "https://www.lebull.pt/",
+    "luckia-lupa": "https://www.luckia.pt/",
+    "moosh-lupa": "",
+    "nossa-aposta-lupa": "https://www.nossaaposta.pt/",
+    "pokerstars-lupa": "https://www.pokerstars.pt/",
+    "retabet-lupa": "https://www.retabet.pt/",
+    "versus-lupa": "https://www.versusbet.pt/",
+    "vincino-lupa": "https://www.vincino.pt/",
+    "yobingo-lupa": "https://www.yobingo.pt/",
+}
+
+LIST_NAMES = {
+    "como-saber-casa-legal": "Guia",
+    "betclic-lupa": "Betclic",
+    "placard-lupa": "Placard.pt",
+    "betano-lupa": "Betano",
+    "888-lupa": "888",
+    "bacanaplay-lupa": "Bacanaplay",
+    "bwin-lupa": "bwin",
+    "casino-portugal-lupa": "Casino Portugal",
+    "casino-solverde-lupa": "Casino Solverde",
+    "esconline-lupa": "ESCOnline",
+    "goldenpark-lupa": "GoldenPark",
+    "lebull-lupa": "Lebull",
+    "luckia-lupa": "Luckia",
+    "moosh-lupa": "Moosh",
+    "nossa-aposta-lupa": "Nossa Aposta",
+    "pokerstars-lupa": "PokerStars",
+    "retabet-lupa": "Retabet",
+    "versus-lupa": "Versus",
+    "vincino-lupa": "Vincino",
+    "yobingo-lupa": "YOBINGO",
+}
+
+NOTICES = {
+    "moosh-lupa": "Segundo a lista do SRIJ, “A exploração da atividade está temporariamente suspensa a pedido da entidade exploradora.” As duas licenças estão assinaladas como suspensas.",
+    "luckia-lupa": "Segundo a lista do SRIJ, a exploração das apostas desportivas à cota está “temporariamente suspensa a pedido da entidade exploradora”. A licença de casino (n.º 015) continua ativa.",
+    "nossa-aposta-lupa": "Segundo a lista do SRIJ, a exploração das apostas desportivas à cota está “temporariamente suspensa a pedido da entidade exploradora”. A licença de casino (n.º 011) continua ativa.",
+    "lebull-lupa": "Transparência: o Veredito Financeiro inscreveu-se no programa de afiliados da Lebull. O índice segue os mesmos critérios públicos de todas as casas.",
+}
+
+CRITERION_NAMES = {
+    "Licença": "Licença SRIJ",
+    "Levantamentos": "Levantamentos",
+    "Bónus": "Bónus",
+    "Jogo responsável": "Jogo responsável",
+    "Reclamações": "Reclamações públicas",
+    "Empresa": "Empresa",
+}
+
 
 class TextExtractor(HTMLParser):
     def __init__(self) -> None:
@@ -185,8 +244,10 @@ def write_ts(verdicts: list[dict]) -> None:
             "regulator",
             "series",
             "officialUrl",
+            "listName",
+            "notice",
         ):
-            if key in verdict:
+            if key in verdict and verdict[key]:
                 lines.append(f"    {key}: {ts_string(verdict[key])},")
         lines.append(f"    order: {verdict['order']},")
         lines.append(f"    index: {verdict['index']},")
@@ -267,26 +328,62 @@ def html_page(title: str, description: str, canonical: str, og_image: str) -> st
 """
 
 
+def parse_score(fontes: str) -> tuple[int, str, list[dict[str, str]]]:
+    match = re.search(r"^## Pontuação\n(.+)$", fontes, re.M)
+    if not match:
+        raise SystemExit("missing Pontuação")
+    line = match.group(1)
+    index_match = re.search(r"\*\*(\d+)/10,\s*(verde|amarelo|vermelho)\*\*", line)
+    if not index_match:
+        raise SystemExit(f"missing index in: {line}")
+    criteria: list[dict[str, str]] = []
+    for name, score, maximum, note in re.findall(
+        r"(Licença|Levantamentos|Bónus|Jogo responsável|Reclamações|Empresa)\s+([\d,]+)/([\d,]+)(?:\s+\(([^)]+)\))?",
+        line,
+    ):
+        row = {"name": CRITERION_NAMES[name], "score": score, "max": maximum}
+        if note:
+            row["note"] = note
+        criteria.append(row)
+    if len(criteria) != 6:
+        raise SystemExit(f"expected 6 criteria, got {len(criteria)}: {line}")
+    label = {"verde": "Verde", "amarelo": "Amarelo", "vermelho": "Vermelho"}[index_match.group(2)]
+    return int(index_match.group(1)), label, criteria
+
+
 def collect() -> list[dict]:
     verdicts = []
     for folder in sorted(STORE.glob("carrossel-*")):
         slug = re.sub(r"^carrossel-\d+-", "", folder.name)
-        meta = META[slug]
+        order = int(re.search(r"carrossel-(\d+)-", folder.name).group(1))
         caption = (folder / "legenda.txt").read_text(encoding="utf-8")
         fontes = (folder / "fontes.md").read_text(encoding="utf-8")
         slides = [extract_html(folder / f"slide-0{i}.html") for i in range(1, 7)]
         title = extract_title(folder / "slide-01.html", caption)
         summary = re.sub(r"\s*[✅🔎]\s*$", "", caption.strip().split("\n")[0]).strip()
+        if slug in META:
+            meta = META[slug]
+            index = meta["index"]
+            index_label = meta["indexLabel"]
+            hide_index = meta["hideIndex"]
+            official = meta["officialUrl"]
+            criteria = meta.get("criteria")
+            seal = "green"
+        else:
+            index, index_label, criteria = parse_score(fontes)
+            hide_index = False
+            official = OFFICIAL[slug]
+            seal = "yellow" if index_label == "Amarelo" else "green" if index_label == "Verde" else "red"
         item = {
             "slug": slug,
             "folder": folder.name,
-            "order": meta["order"],
+            "order": order,
             "title": title,
             "summary": summary[:220],
             "category": "apostas",
-            "index": meta["index"],
-            "indexLabel": meta["indexLabel"],
-            "seal": "green",
+            "index": index,
+            "indexLabel": index_label,
+            "seal": seal,
             "date": "29/12/2026",
             "dateIso": "2026-12-29",
             "coverBase": f"/vereditos/pt/{slug}",
@@ -297,14 +394,23 @@ def collect() -> list[dict]:
             "country": "Portugal",
             "regulator": "SRIJ",
             "series": "casa-legal",
-            "officialUrl": meta["officialUrl"],
-            "hideIndex": meta["hideIndex"],
+            "officialUrl": official,
+            "hideIndex": hide_index,
+            "listName": LIST_NAMES[slug],
         }
-        if meta.get("criteria"):
-            item["criteria"] = meta["criteria"]
+        if criteria:
+            item["criteria"] = criteria
+        if slug in NOTICES:
+            item["notice"] = NOTICES[slug]
+        if official and official.rstrip("/") not in fontes and official.replace("https://www.", "") not in fontes:
+            # Domain must appear in fontes.md.
+            host = official.split("/")[2]
+            if host not in fontes and host.removeprefix("www.") not in fontes:
+                raise SystemExit(f"official domain {host} not in fontes for {slug}")
         if not item["sources"]:
             raise SystemExit(f"no sources for {slug}")
         verdicts.append(item)
+    verdicts.sort(key=lambda item: (0 if item["hideIndex"] else 1, item["listName"].casefold()))
     return verdicts
 
 
@@ -340,10 +446,11 @@ def write_pages(verdicts: list[dict]) -> None:
     ]
     for verdict in verdicts:
         extra.append(f"  <url><loc>{SITE}/vereditos/{verdict['slug']}/</loc></url>")
-    if "casa-legal-metodologia" not in text:
+    missing = [line for line in extra if line not in text]
+    if missing:
         text = text.replace(
             "  <url><loc>https://vereditofinanceiro.com/br/vereditos/</loc></url>",
-            "\n".join(extra) + "\n  <url><loc>https://vereditofinanceiro.com/br/vereditos/</loc></url>",
+            "\n".join(missing) + "\n  <url><loc>https://vereditofinanceiro.com/br/vereditos/</loc></url>",
         )
         sitemap.write_text(text, encoding="utf-8")
 

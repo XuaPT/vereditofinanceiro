@@ -1,19 +1,20 @@
 import { brVerdicts } from "../data/verdicts-br";
 import { casaLegalVerdicts } from "../data/casa-legal";
 import { enVerdicts } from "../data/verdicts-en";
-import { ptVerdicts } from "../data/verdicts-pt";
 import type { Verdict, VerdictLocale } from "../data/verdicts";
 import { verdictIndexPath } from "../data/verdicts";
 import { copyFor } from "./copy";
 import { VerdictCard } from "./VerdictCard";
 
 function latestFor(locale: VerdictLocale): Verdict[] {
-  const source =
-    locale === "br"
-      ? brVerdicts
-      : locale === "en"
-        ? enVerdicts
-        : [...ptVerdicts, ...casaLegalVerdicts];
+  if (locale === "pt") {
+    const guide = casaLegalVerdicts.find((item) => item.hideIndex);
+    const operators = casaLegalVerdicts
+      .filter((item) => !item.hideIndex)
+      .sort((a, b) => (a.listName || a.title).localeCompare(b.listName || b.title, "pt"));
+    return [guide, ...operators].filter((item): item is Verdict => Boolean(item)).slice(0, 3);
+  }
+  const source = locale === "br" ? brVerdicts : enVerdicts;
   return [...source]
     .sort((a, b) => b.dateIso.localeCompare(a.dateIso) || b.order - a.order)
     .slice(0, 3);
