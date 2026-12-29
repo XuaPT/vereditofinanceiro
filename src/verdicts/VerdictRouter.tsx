@@ -1,4 +1,6 @@
+import { casaLegalVerdicts } from "../data/casa-legal";
 import type { Verdict, VerdictLocale } from "../data/verdicts";
+import { CasaLegalMetodologiaPage } from "./CasaLegalMetodologiaPage";
 import { VerdictDetailPage } from "./VerdictDetailPage";
 import { VerdictIndexPage } from "./VerdictIndexPage";
 
@@ -27,7 +29,11 @@ export function VerdictRouter({
   if (!slug) {
     return <VerdictIndexPage locale={locale} verdicts={verdicts} />;
   }
-  const verdict = verdicts.find((item) => item.slug === slug);
+  if (locale === "pt" && slug === "casa-legal-metodologia") {
+    return <CasaLegalMetodologiaPage />;
+  }
+  const pool = locale === "pt" ? [...verdicts, ...casaLegalVerdicts] : verdicts;
+  const verdict = pool.find((item) => item.slug === slug);
   if (!verdict) {
     return <VerdictIndexPage locale={locale} verdicts={verdicts} />;
   }

@@ -6,7 +6,7 @@ A página `/br/` é a versão em português do Brasil, com corretoras reguladas 
 
 A página `/en/` é a versão global em inglês, com corretoras por região, operadores de apostas licenciados por jurisdição e registos oficiais.
 
-Os vereditos públicos estão em `/vereditos/` (Portugal), `/br/vereditos/` (Brasil) e `/en/verdicts/` (casos internacionais). Essas páginas não usam links de afiliado.
+Os vereditos públicos estão em `/vereditos/` (Portugal), `/br/vereditos/` (Brasil) e `/en/verdicts/` (casos internacionais). A série «Casa legal à lupa» está só em `/vereditos/`. O botão «Site oficial» de cada operador usa o campo `officialUrl` em `src/data/casa-legal.ts`. Essas páginas não usam links de afiliado.
 
 ## Contacto
 

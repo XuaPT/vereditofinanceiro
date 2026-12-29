@@ -21,6 +21,13 @@ export type VerdictSource = {
   href?: string;
 };
 
+export type VerdictCriterion = {
+  name: string;
+  score: string;
+  max: string;
+  note?: string;
+};
+
 export type Verdict = {
   slug: string;
   folder: string;
@@ -42,6 +49,11 @@ export type Verdict = {
   originalLanguage: string;
   country: VerdictCountry;
   regulator?: string;
+  series?: "casa-legal";
+  /** Official site today. Swap this single field later if an affiliate URL is approved. */
+  officialUrl?: string;
+  hideIndex?: boolean;
+  criteria?: VerdictCriterion[];
 };
 
 export function sealFor(index: number): VerdictSeal {
