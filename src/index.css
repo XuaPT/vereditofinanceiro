@@ -556,38 +556,6 @@ h1 {
   border: 0;
 }
 
-.locale-cards {
-  margin-top: 22px;
-}
-
-.locale-card-grid {
-  display: grid;
-  gap: 12px;
-}
-
-.locale-card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 18px;
-  border: 1px solid rgba(232, 200, 114, 0.35);
-  border-radius: var(--radius);
-  background: var(--card);
-  box-shadow: var(--shadow);
-  text-decoration: none;
-}
-
-.locale-card strong {
-  color: var(--heading);
-  font-size: 1.05rem;
-  line-height: 1.35;
-}
-
-.locale-card span {
-  color: var(--body);
-  line-height: 1.5;
-}
-
 .locale-card-cta {
   display: inline-flex;
   align-items: center;
@@ -601,7 +569,6 @@ h1 {
   font-weight: 800;
 }
 
-.locale-card:focus-visible,
 .contacts-list a:focus-visible,
 .footer-social a:focus-visible {
   outline: 2px solid var(--gold);
@@ -743,7 +710,6 @@ h1 {
   }
 
   .card-grid,
-  .locale-card-grid,
   .contacts-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
