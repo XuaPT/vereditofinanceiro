@@ -1,6 +1,5 @@
 import { useMemo, useRef, useState } from "react";
 import { ContactsSection, FooterContacts } from "../ContactLinks";
-import { LocaleCards } from "../LocaleCards";
 import { LocaleSwitch } from "../LocaleSwitch";
 import { LatestVerdicts } from "../verdicts/LatestVerdicts";
 import { VerdictsNav } from "../verdicts/VerdictsNav";
@@ -153,8 +152,6 @@ function App() {
             de consulta.
           </p>
         </section>
-
-        <LocaleCards locale="br" />
 
         <LatestVerdicts locale="br" />
 

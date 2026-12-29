@@ -1,6 +1,5 @@
 import { useMemo, useRef, useState } from "react";
 import { ContactsSection, FooterContacts } from "../ContactLinks";
-import { LocaleCards } from "../LocaleCards";
 import { LocaleSwitch } from "../LocaleSwitch";
 import { LatestVerdicts } from "../verdicts/LatestVerdicts";
 import { VerdictsNav } from "../verdicts/VerdictsNav";
@@ -165,8 +164,6 @@ function App() {
           </p>
         </section>
 
-        <LocaleCards locale="en" />
-
         <LatestVerdicts locale="en" />
 
         <aside className="notice" aria-labelledby="disclosure-title">
@@ -306,11 +303,7 @@ function App() {
                 <p>
                   While Brazil’s Provisional Measure 1.394/2026 remains in
                   force, this page does not list betting operators or betting
-                  links for Brazil. See the Brazil page for regulated financial
-                  brokers and official verification tools.
-                </p>
-                <p>
-                  <a href="/br/">Open the Brazil page</a>
+                  links for Brazil.
                 </p>
               </aside>
 
