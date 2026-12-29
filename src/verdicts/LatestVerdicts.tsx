@@ -1,4 +1,5 @@
 import { brVerdicts } from "../data/verdicts-br";
+import { casaLegalVerdicts } from "../data/casa-legal";
 import { enVerdicts } from "../data/verdicts-en";
 import { ptVerdicts } from "../data/verdicts-pt";
 import type { Verdict, VerdictLocale } from "../data/verdicts";
@@ -8,7 +9,11 @@ import { VerdictCard } from "./VerdictCard";
 
 function latestFor(locale: VerdictLocale): Verdict[] {
   const source =
-    locale === "br" ? brVerdicts : locale === "en" ? enVerdicts : ptVerdicts;
+    locale === "br"
+      ? brVerdicts
+      : locale === "en"
+        ? enVerdicts
+        : [...ptVerdicts, ...casaLegalVerdicts];
   return [...source]
     .sort((a, b) => b.dateIso.localeCompare(a.dateIso) || b.order - a.order)
     .slice(0, 3);

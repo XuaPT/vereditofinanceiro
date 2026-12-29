@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { casaLegalVerdicts } from "../data/casa-legal";
 import type { Verdict, VerdictCategory, VerdictLocale } from "../data/verdicts";
 import { copyFor } from "./copy";
 import { VerdictCard } from "./VerdictCard";
@@ -32,6 +33,31 @@ export function VerdictIndexPage({
         <h1>{copy.indexTitle}</h1>
         <p className="hero-lead">{copy.indexLead}</p>
       </section>
+
+      {locale === "pt" ? (
+        <section className="casa-legal-block" aria-labelledby="casa-legal-titulo">
+          <p className="notice-kicker">Portugal</p>
+          <h2 id="casa-legal-titulo">Casa legal à lupa</h2>
+          <p>
+            Operadores licenciados pelo SRIJ, avaliados com os mesmos critérios
+            públicos. O índice é independente de qualquer afiliação.
+          </p>
+          <p>
+            <a href="/vereditos/casa-legal-metodologia/">Ver a metodologia →</a>
+          </p>
+          <p className="responsible">+18 | Jogue com responsabilidade.</p>
+          <p>
+            <a href="https://www.srij.turismodeportugal.pt/" target="_blank" rel="noopener noreferrer">
+              SRIJ
+            </a>
+          </p>
+          <div className="verdict-grid">
+            {casaLegalVerdicts.map((verdict) => (
+              <VerdictCard key={verdict.slug} verdict={verdict} locale="pt" />
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       {locale === "en" ? (
         <>
@@ -86,11 +112,16 @@ export function VerdictIndexPage({
           })}
         </>
       ) : (
-        <div className="verdict-grid">
-          {verdicts.map((verdict) => (
-            <VerdictCard key={verdict.slug} verdict={verdict} locale={locale} />
-          ))}
-        </div>
+        <>
+          {locale === "pt" ? (
+            <h2 className="verdict-list-title">Vereditos</h2>
+          ) : null}
+          <div className="verdict-grid">
+            {verdicts.map((verdict) => (
+              <VerdictCard key={verdict.slug} verdict={verdict} locale={locale} />
+            ))}
+          </div>
+        </>
       )}
     </VerdictChrome>
   );

@@ -62,6 +62,59 @@ export function VerdictDetailPage({
 
       {verdict.betting ? <p className="responsible">{copy.responsible}</p> : null}
 
+      {verdict.series === "casa-legal" ? (
+        <p className="casa-legal-srij">
+          <a
+            href="https://www.srij.turismodeportugal.pt/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            SRIJ
+          </a>
+        </p>
+      ) : null}
+
+      {verdict.officialUrl ? (
+        <div className="casa-legal-official">
+          <a
+            className="cta"
+            href={verdict.officialUrl}
+            target="_blank"
+            rel="nofollow noopener"
+          >
+            Site oficial
+          </a>
+          <p>Se no futuro houver ligação de afiliado, será sempre identificada.</p>
+        </div>
+      ) : null}
+
+      {verdict.criteria ? (
+        <section className="casa-legal-scores" aria-labelledby="criterios-titulo">
+          <h2 id="criterios-titulo">Pontuação por critério</h2>
+          <table className="casa-legal-table">
+            <thead>
+              <tr>
+                <th>Critério</th>
+                <th>Pontuação</th>
+                <th>Máximo</th>
+              </tr>
+            </thead>
+            <tbody>
+              {verdict.criteria.map((row) => (
+                <tr key={row.name}>
+                  <td>
+                    {row.name}
+                    {row.note ? ` — ${row.note}` : ""}
+                  </td>
+                  <td>{row.score}</td>
+                  <td>{row.max}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      ) : null}
+
       <VerdictGallery verdict={verdict} locale={locale} />
 
       <section className="verdict-body" aria-labelledby="texto-titulo">

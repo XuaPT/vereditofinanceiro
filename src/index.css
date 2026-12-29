@@ -838,6 +838,73 @@ h1 {
   margin-top: 16px;
 }
 
+.verdict-list-title {
+  margin: 8px 0 14px;
+}
+
+.casa-legal-block {
+  margin: 22px 0 28px;
+  padding: 18px;
+  border: 1px solid rgba(34, 197, 94, 0.28);
+  border-radius: var(--radius);
+  background: rgba(23, 27, 34, 0.92);
+}
+
+.casa-legal-block h2,
+.casa-legal-scores h2,
+.casa-legal-criterion h3 {
+  margin: 0 0 8px;
+}
+
+.casa-legal-block p,
+.casa-legal-official p,
+.casa-legal-srij {
+  margin: 0 0 12px;
+  line-height: 1.55;
+}
+
+.casa-legal-block a,
+.casa-legal-srij a {
+  color: var(--heading);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.casa-legal-official {
+  margin: 16px 0;
+}
+
+.casa-legal-official .cta {
+  width: fit-content;
+}
+
+.casa-legal-table-wrap {
+  overflow-x: auto;
+}
+
+.casa-legal-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 16px;
+  font-size: 0.9rem;
+}
+
+.casa-legal-table th,
+.casa-legal-table td {
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.casa-legal-table th {
+  color: var(--heading);
+}
+
+.casa-legal-criterion {
+  margin: 14px 0;
+}
+
 .en-verdicts-soon h2 {
   margin: 0 0 8px;
 }
