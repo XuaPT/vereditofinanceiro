@@ -11,7 +11,6 @@ import {
 } from "./data/entities";
 import { ContactsSection, FooterContacts } from "./ContactLinks";
 import { contactMailto, site } from "./data/site";
-import { LocaleCards } from "./LocaleCards";
 import { LocaleSwitch } from "./LocaleSwitch";
 import { LatestVerdicts } from "./verdicts/LatestVerdicts";
 import { VerdictsNav } from "./verdicts/VerdictsNav";
@@ -126,8 +125,6 @@ function App() {
             jogo licenciadas pelo SRIJ e ferramentas de análise.
           </p>
         </section>
-
-        <LocaleCards locale="pt" />
 
         <LatestVerdicts locale="pt" />
 
