@@ -9,7 +9,9 @@ import {
   type CategoryId,
   type Entity,
 } from "./data/entities";
+import { ContactsSection, FooterContacts } from "./ContactLinks";
 import { contactMailto, site } from "./data/site";
+import { LocaleCards } from "./LocaleCards";
 import { LocaleSwitch } from "./LocaleSwitch";
 
 type FilterId = "todas" | CategoryId;
@@ -121,6 +123,8 @@ function App() {
             jogo licenciadas pelo SRIJ e ferramentas de análise.
           </p>
         </section>
+
+        <LocaleCards locale="pt" />
 
         <aside className="notice" aria-labelledby="aviso-titulo">
           <p className="notice-kicker">Aviso</p>
@@ -262,6 +266,8 @@ function App() {
             </section>
           ) : null}
         </div>
+
+        <ContactsSection locale="pt" />
       </main>
 
       <footer className="site-footer">
@@ -286,6 +292,7 @@ function App() {
               Contacto: <a href={contactMailto()}>{site.contactEmail}</a>
             </p>
           ) : null}
+          <FooterContacts locale="pt" />
           <p className="footer-handle">{site.handle} · Análise pública</p>
         </div>
       </footer>

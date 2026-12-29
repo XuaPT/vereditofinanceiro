@@ -544,6 +544,158 @@ h1 {
   color: var(--muted);
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.locale-cards {
+  margin-top: 22px;
+}
+
+.locale-card-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.locale-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border: 1px solid rgba(232, 200, 114, 0.35);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+}
+
+.locale-card strong {
+  color: var(--heading);
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.locale-card span {
+  color: var(--body);
+  line-height: 1.5;
+}
+
+.locale-card-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  margin-top: 4px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--heading);
+  color: #0f1115 !important;
+  font-weight: 800;
+}
+
+.locale-card:focus-visible,
+.contacts-list a:focus-visible,
+.footer-social a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.contacts {
+  margin-top: 28px;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.contacts h2 {
+  margin: 6px 0 8px;
+  font-size: 1.2rem;
+}
+
+.contacts-intro {
+  margin: 0 0 14px;
+  line-height: 1.55;
+}
+
+.contacts-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contacts-list a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  text-decoration: none;
+}
+
+.contacts-list strong,
+.contacts-list span span {
+  display: block;
+}
+
+.contacts-list strong {
+  color: var(--heading);
+}
+
+.contacts-list span span {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.contact-icon,
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  background: #12151b;
+  color: var(--heading);
+}
+
+.contact-icon svg,
+.footer-social svg {
+  width: 20px;
+  height: 20px;
+}
+
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.footer-social a {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--heading);
+  text-decoration: none;
+}
+
 .site-footer {
   margin-top: 36px;
   border-right: 0;
@@ -590,7 +742,9 @@ h1 {
     max-width: none;
   }
 
-  .card-grid {
+  .card-grid,
+  .locale-card-grid,
+  .contacts-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 

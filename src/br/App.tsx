@@ -1,4 +1,6 @@
 import { useMemo, useRef, useState } from "react";
+import { ContactsSection, FooterContacts } from "../ContactLinks";
+import { LocaleCards } from "../LocaleCards";
 import { LocaleSwitch } from "../LocaleSwitch";
 import {
   brokers,
@@ -148,6 +150,8 @@ function App() {
             de consulta.
           </p>
         </section>
+
+        <LocaleCards locale="br" />
 
         <aside className="notice" aria-labelledby="aviso-titulo">
           <p className="notice-kicker">Divulgação de afiliados</p>
@@ -350,6 +354,8 @@ function App() {
             </article>
           </div>
         </section>
+
+        <ContactsSection locale="br" />
       </main>
 
       <footer className="site-footer">
@@ -367,6 +373,7 @@ function App() {
               Contato: <a href={contactMailto()}>{site.contactEmail}</a>
             </p>
           ) : null}
+          <FooterContacts locale="br" />
           <p className="footer-handle">{site.handle} · Análise pública</p>
         </div>
       </footer>

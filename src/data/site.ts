@@ -7,6 +7,12 @@ export const site = {
   name: "Veredito Financeiro",
   handle: "@vereditofinanceiro",
   contactEmail: "vereditofinanceiro@gmail.com",
+  instagramUrl: "https://www.instagram.com/vereditofinanceiro/",
+  tiktokUrl: "https://www.tiktok.com/@vereditofinanceiro",
+  xUrl: "https://x.com/vereditofinance",
+  instagramHandle: "@vereditofinanceiro",
+  tiktokHandle: "@vereditofinanceiro",
+  xHandle: "@vereditofinance",
 } as const;
 
 export function contactMailto(): string {
