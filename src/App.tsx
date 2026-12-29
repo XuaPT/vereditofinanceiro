@@ -13,6 +13,8 @@ import { ContactsSection, FooterContacts } from "./ContactLinks";
 import { contactMailto, site } from "./data/site";
 import { LocaleCards } from "./LocaleCards";
 import { LocaleSwitch } from "./LocaleSwitch";
+import { LatestVerdicts } from "./verdicts/LatestVerdicts";
+import { VerdictsNav } from "./verdicts/VerdictsNav";
 
 type FilterId = "todas" | CategoryId;
 
@@ -101,6 +103,7 @@ function App() {
             <span className="brand-name">Veredito Financeiro</span>
           </a>
           <div className="header-meta">
+            <VerdictsNav locale="pt" />
             <LocaleSwitch current="pt" />
             <p className="handle">@vereditofinanceiro</p>
           </div>
@@ -125,6 +128,8 @@ function App() {
         </section>
 
         <LocaleCards locale="pt" />
+
+        <LatestVerdicts locale="pt" />
 
         <aside className="notice" aria-labelledby="aviso-titulo">
           <p className="notice-kicker">Aviso</p>
