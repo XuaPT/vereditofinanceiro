@@ -6,6 +6,8 @@ A página `/br/` é a versão em português do Brasil, com corretoras reguladas 
 
 A página `/en/` é a versão global em inglês, com corretoras por região, operadores de apostas licenciados por jurisdição e registos oficiais.
 
+Os vereditos públicos estão em `/vereditos/`, `/br/vereditos/` e `/en/verdicts/`. Essas páginas não usam links de afiliado.
+
 ## Contacto
 
 O email público está em `src/data/site.ts`, no campo `contactEmail`.

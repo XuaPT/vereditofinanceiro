@@ -2,6 +2,8 @@ import { useMemo, useRef, useState } from "react";
 import { ContactsSection, FooterContacts } from "../ContactLinks";
 import { LocaleCards } from "../LocaleCards";
 import { LocaleSwitch } from "../LocaleSwitch";
+import { LatestVerdicts } from "../verdicts/LatestVerdicts";
+import { VerdictsNav } from "../verdicts/VerdictsNav";
 import {
   brokers,
   international,
@@ -127,6 +129,7 @@ function App() {
             <span className="brand-name">Veredito Financeiro</span>
           </a>
           <div className="header-meta">
+            <VerdictsNav locale="br" />
             <LocaleSwitch current="br" />
             <p className="handle">@vereditofinanceiro</p>
           </div>
@@ -152,6 +155,8 @@ function App() {
         </section>
 
         <LocaleCards locale="br" />
+
+        <LatestVerdicts locale="br" />
 
         <aside className="notice" aria-labelledby="aviso-titulo">
           <p className="notice-kicker">Divulgação de afiliados</p>
