@@ -84,7 +84,7 @@ export const verdictCopy = {
     nav: "Verdicts",
     indexTitle: "Verdicts",
     indexLead:
-      "Public analyses with a Transparency Index. The content is factual and informational.",
+      "International verdicts based on public regulator and court decisions, with a Transparency Index.",
     all: "View all verdicts",
     latest: "Latest verdicts",
     latestLead: "The most recent analyses published on this version of the site.",
@@ -95,13 +95,13 @@ export const verdictCopy = {
     indexName: "Transparency Index",
     sources: "Sources",
     sourcesFromSlides: "Sources cited on the slides",
-    lastCheck: "Last checked: 29/12/2026",
+    lastCheck: "Last verified: 29/12/2026",
     replyTitle: "Right of reply and corrections",
     reply:
-      "Right of reply and corrections: if you are named or find an error, write to vereditofinanceiro@gmail.com and we will correct it or publish your position.",
-    responsible: "+18 | Gamble responsibly.",
+      "If you are mentioned or spot an error, write to vereditofinanceiro@gmail.com and we will correct it or publish your position.",
+    responsible: "18+ | Gamble responsibly.",
     disclaimer:
-      "Factual, informational content. It is not financial advice and not an invitation to gamble. The presumption of innocence applies: a complaint, a news report or an investigation is not a charge or a conviction.",
+      "Factual, informational content. It is not financial advice and not an invitation to gamble. The presumption of innocence applies. A settlement made without admitting or denying the findings is neither an admission nor a conviction.",
     slides: "Original slides",
     slideText: "Text extracted from the slides",
     fullText: "Verdict text",

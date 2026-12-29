@@ -11,7 +11,6 @@ import { VerdictGallery } from "./VerdictGallery";
 
 function localeHrefs(locale: VerdictLocale, verdict: Verdict) {
   const raw = verdict.slug.replace(/^(pt|br)-/, "");
-  const isBrazil = verdict.country === "Brasil" || verdict.country === "Brazil";
   if (locale === "pt") {
     return {
       pt: `/vereditos/${raw}/`,
@@ -27,9 +26,9 @@ function localeHrefs(locale: VerdictLocale, verdict: Verdict) {
     };
   }
   return {
-    pt: isBrazil ? "/vereditos/" : `/vereditos/${raw}/`,
-    br: isBrazil ? `/br/vereditos/${raw}/` : "/br/vereditos/",
-    en: `/en/verdicts/${isBrazil ? "br" : "pt"}-${raw}/`,
+    pt: "/vereditos/",
+    br: "/br/vereditos/",
+    en: `/en/verdicts/${verdict.slug}/`,
   };
 }
 
@@ -49,15 +48,14 @@ export function VerdictDetailPage({
         <a href={verdictIndexPath(locale)}>{copy.back}</a>
       </p>
       <section className="hero verdict-hero">
-        <p className="eyebrow">{copy.category[verdict.category]} · {verdict.date}</p>
+        <p className="eyebrow">
+          {copy.category[verdict.category]}
+          {locale === "en" ? ` · ${verdict.country}` : ""}
+          {verdict.regulator ? ` · ${verdict.regulator}` : ""}
+          {` · ${verdict.date}`}
+        </p>
         <h1>{verdict.title}</h1>
         <p className="hero-lead">{verdict.summary}</p>
-        {locale === "en" ? (
-          <p className="verdict-original">
-            {copy.originalLanguage}: Portuguese (
-            {verdict.country === "Portugal" ? "Portugal" : "Brazil"})
-          </p>
-        ) : null}
       </section>
 
       <Seal verdict={verdict} locale={locale} />
