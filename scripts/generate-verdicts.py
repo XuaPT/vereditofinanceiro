@@ -393,7 +393,7 @@ def write_html(pt: list[dict], br: list[dict]) -> list[str]:
                 script="/src/vereditos/main.tsx",
                 hreflang={
                     "pt-PT": f"{SITE}/vereditos/{slug}/",
-                    "en": f"{SITE}/en/verdicts/pt-{slug}/",
+                    "en": f"{SITE}/en/verdicts/",
                     "x-default": f"{SITE}/vereditos/{slug}/",
                 },
                 locale_meta="pt_PT",
@@ -434,7 +434,7 @@ def write_html(pt: list[dict], br: list[dict]) -> list[str]:
                 script="/src/br/vereditos/main.tsx",
                 hreflang={
                     "pt-BR": f"{SITE}/br/vereditos/{slug}/",
-                    "en": f"{SITE}/en/verdicts/br-{slug}/",
+                    "en": f"{SITE}/en/verdicts/",
                     "x-default": f"{SITE}/br/vereditos/{slug}/",
                 },
                 locale_meta="pt_BR",
@@ -446,8 +446,8 @@ def write_html(pt: list[dict], br: list[dict]) -> list[str]:
         ROOT / "en/verdicts/index.html",
         html_page(
             lang="en",
-            title="Verdicts · Veredito Financeiro",
-            description="Public verdicts from Veredito Financeiro: factual analyses grouped by Portugal and Brazil, with a Transparency Index.",
+            title="International verdicts — coming soon · Veredito Financeiro",
+            description="International verdicts — coming soon. We are preparing verdicts on international cases based only on public regulator and court decisions.",
             canonical=f"{SITE}/en/verdicts/",
             og_image=f"{SITE}/og.jpg",
             script="/src/en/verdicts/main.tsx",
@@ -461,48 +461,6 @@ def write_html(pt: list[dict], br: list[dict]) -> list[str]:
         ),
     )
     urls.append(f"{SITE}/en/verdicts/")
-
-    for verdict in pt:
-        slug = f"pt-{verdict['slug']}"
-        write(
-            ROOT / f"en/verdicts/{slug}/index.html",
-            html_page(
-                lang="en",
-                title=f"{verdict['title']} · Veredito Financeiro",
-                description=verdict["summary"],
-                canonical=f"{SITE}/en/verdicts/{slug}/",
-                og_image=f"{SITE}{verdict['coverBase']}/slide-01.jpg",
-                script="/src/en/verdicts/main.tsx",
-                hreflang={
-                    "en": f"{SITE}/en/verdicts/{slug}/",
-                    "pt-PT": f"{SITE}/vereditos/{verdict['slug']}/",
-                    "x-default": f"{SITE}/vereditos/{verdict['slug']}/",
-                },
-                locale_meta="en_GB",
-            ),
-        )
-        urls.append(f"{SITE}/en/verdicts/{slug}/")
-
-    for verdict in br:
-        slug = f"br-{verdict['slug']}"
-        write(
-            ROOT / f"en/verdicts/{slug}/index.html",
-            html_page(
-                lang="en",
-                title=f"{verdict['title']} · Veredito Financeiro",
-                description=verdict["summary"],
-                canonical=f"{SITE}/en/verdicts/{slug}/",
-                og_image=f"{SITE}{verdict['coverBase']}/slide-01.jpg",
-                script="/src/en/verdicts/main.tsx",
-                hreflang={
-                    "en": f"{SITE}/en/verdicts/{slug}/",
-                    "pt-BR": f"{SITE}/br/vereditos/{verdict['slug']}/",
-                    "x-default": f"{SITE}/br/vereditos/{verdict['slug']}/",
-                },
-                locale_meta="en_GB",
-            ),
-        )
-        urls.append(f"{SITE}/en/verdicts/{slug}/")
 
     sitemap = [
         '<?xml version="1.0" encoding="UTF-8"?>',

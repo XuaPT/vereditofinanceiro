@@ -838,6 +838,37 @@ h1 {
   margin-top: 16px;
 }
 
+.en-verdicts-soon h2 {
+  margin: 0 0 8px;
+}
+
+.en-verdicts-soon p {
+  margin: 0 0 12px;
+  line-height: 1.55;
+}
+
+.en-follow-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.en-follow-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--heading);
+  font-weight: 700;
+  text-decoration: none;
+}
+
 .verdict-grid {
   display: grid;
   gap: 14px;

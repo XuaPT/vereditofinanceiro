@@ -16,14 +16,14 @@ function localeHrefs(locale: VerdictLocale, verdict: Verdict) {
     return {
       pt: `/vereditos/${raw}/`,
       br: "/br/vereditos/",
-      en: `/en/verdicts/pt-${raw}/`,
+      en: "/en/verdicts/",
     };
   }
   if (locale === "br") {
     return {
       pt: "/vereditos/",
       br: `/br/vereditos/${raw}/`,
-      en: `/en/verdicts/br-${raw}/`,
+      en: "/en/verdicts/",
     };
   }
   return {
