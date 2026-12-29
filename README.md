@@ -4,13 +4,15 @@ Hub público, em português europeu, com corretoras reguladas na UE/CMVM, as 18 
 
 A página `/br/` é a versão em português do Brasil, com corretoras reguladas pela CVM/B3, plataformas de acesso a ativos no exterior e ferramentas oficiais. Enquanto a MP 1.394/2026 estiver em vigor, essa página não lista casas de apostas.
 
+A página `/en/` é a versão global em inglês, com corretoras por região, operadores de apostas licenciados por jurisdição e registos oficiais.
+
 ## Contacto
 
 O email público está em `src/data/site.ts`, no campo `contactEmail`.
 
 ## Links de afiliado
 
-Os destinos de Portugal estão em `src/data/entities.ts`. Os destinos do Brasil estão em `src/data/br-entities.ts`.
+Os destinos de Portugal estão em `src/data/entities.ts`. Os destinos do Brasil estão em `src/data/br-entities.ts`. Os destinos da página global estão em `src/data/global-entities.ts`.
 
 1. Abra o ficheiro da página correspondente.
 2. Encontre a entidade.

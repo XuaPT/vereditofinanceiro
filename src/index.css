@@ -195,6 +195,35 @@ a {
   white-space: nowrap;
 }
 
+.register-link {
+  color: var(--heading);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.region-block {
+  margin-top: 22px;
+}
+
+.region-title {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+
+.region-intro,
+.responsible-links {
+  margin: 0 0 12px;
+  line-height: 1.55;
+}
+
+.responsible-links a {
+  color: var(--heading);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .locale-switch a {
   display: inline-flex;
   align-items: center;
@@ -571,7 +600,7 @@ h1 {
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 520px) {
   .handle {
     display: none;
   }
@@ -583,6 +612,11 @@ h1 {
 
   .header-meta {
     gap: 8px;
+  }
+
+  .locale-switch {
+    gap: 4px;
+    font-size: 0.68rem;
   }
 }
 
