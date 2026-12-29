@@ -41,6 +41,9 @@ export function VerdictIndexPage({
         <p className="eyebrow">{copy.nav}</p>
         <h1>{copy.indexTitle}</h1>
         <p className="hero-lead">{copy.indexLead}</p>
+        {locale === "br" || locale === "en" ? (
+          <p className="responsible">{copy.responsible}</p>
+        ) : null}
       </section>
 
       {locale === "pt" ? (

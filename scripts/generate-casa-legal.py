@@ -81,7 +81,7 @@ OFFICIAL = {
     "luckia-lupa": "https://www.luckia.pt/",
     "moosh-lupa": "",
     "nossa-aposta-lupa": "https://www.nossaaposta.pt/",
-    "pokerstars-lupa": "https://www.pokerstars.pt/",
+    "pokerstars-lupa": "https://www.srij.turismodeportugal.pt/pt/jogos-e-apostas-online/entidades-licenciadas/",
     "retabet-lupa": "https://www.retabet.pt/",
     "versus-lupa": "https://www.versusbet.pt/",
     "vincino-lupa": "https://www.vincino.pt/",
@@ -207,7 +207,11 @@ def parse_sources(fontes: str) -> list[dict[str, str]]:
         match = re.match(r"- (.+):\s+(https?://\S+)", line)
         if not match:
             continue
-        sources.append({"label": match.group(1).strip(), "href": match.group(2).rstrip(".,")})
+        href = match.group(2).rstrip(".,").replace(
+            "http://www.srij.turismodeportugal.pt",
+            "https://www.srij.turismodeportugal.pt",
+        )
+        sources.append({"label": match.group(1).strip(), "href": href})
     return sources
 
 
@@ -244,6 +248,7 @@ def write_ts(verdicts: list[dict]) -> None:
             "regulator",
             "series",
             "officialUrl",
+            "officialLabel",
             "listName",
             "notice",
         ):
@@ -402,6 +407,8 @@ def collect() -> list[dict]:
             item["criteria"] = criteria
         if slug in NOTICES:
             item["notice"] = NOTICES[slug]
+        if slug == "pokerstars-lupa":
+            item["officialLabel"] = "Ver licença no SRIJ"
         if official and official.rstrip("/") not in fontes and official.replace("https://www.", "") not in fontes:
             # Domain must appear in fontes.md.
             host = official.split("/")[2]

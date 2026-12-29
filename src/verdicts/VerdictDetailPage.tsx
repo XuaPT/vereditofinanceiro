@@ -88,7 +88,7 @@ export function VerdictDetailPage({
             target="_blank"
             rel="nofollow noopener"
           >
-            Site oficial
+            {verdict.officialLabel ?? "Site oficial"}
           </a>
           <p>Se no futuro houver ligação de afiliado, será sempre identificada.</p>
         </div>

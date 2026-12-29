@@ -393,7 +393,6 @@ def write_html(pt: list[dict], br: list[dict]) -> list[str]:
                 script="/src/vereditos/main.tsx",
                 hreflang={
                     "pt-PT": f"{SITE}/vereditos/{slug}/",
-                    "en": f"{SITE}/en/verdicts/",
                     "x-default": f"{SITE}/vereditos/{slug}/",
                 },
                 locale_meta="pt_PT",
@@ -434,7 +433,6 @@ def write_html(pt: list[dict], br: list[dict]) -> list[str]:
                 script="/src/br/vereditos/main.tsx",
                 hreflang={
                     "pt-BR": f"{SITE}/br/vereditos/{slug}/",
-                    "en": f"{SITE}/en/verdicts/",
                     "x-default": f"{SITE}/br/vereditos/{slug}/",
                 },
                 locale_meta="pt_BR",

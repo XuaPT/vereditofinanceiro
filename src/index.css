@@ -720,7 +720,22 @@ h1 {
   }
 }
 
+.entity-note {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 @media (max-width: 520px) {
+  .casa-legal-table {
+    font-size: 0.72rem;
+  }
+
+  .casa-legal-table th,
+  .casa-legal-table td {
+    padding: 5px 6px;
+  }
+
   .header-inner {
     flex-wrap: wrap;
     padding-bottom: 8px;
@@ -856,6 +871,14 @@ h1 {
 
 .casa-legal-table-wrap {
   overflow-x: auto;
+}
+
+.casa-legal-scroll-hint {
+  display: block;
+  margin: 0 0 8px;
+  color: var(--heading);
+  font-size: 0.9rem;
+  font-weight: 700;
 }
 
 .casa-legal-table {

@@ -62,6 +62,7 @@ function EntityCard({ entity }: { entity: Entity }) {
         <span className="reg-badge">{entity.badge}</span>
       </div>
       <p className="entity-description">{entity.description}</p>
+      {entity.note ? <p className="entity-note">{entity.note}</p> : null}
       {entity.registerUrl ? (
         <a
           className="register-link"
@@ -268,7 +269,7 @@ function App() {
               </div>
 
               <p className="responsible">
-                18+ or the local legal age · Gamble responsibly
+                18+ | Gamble responsibly.
               </p>
               <p className="responsible-links">
                 Support:{" "}

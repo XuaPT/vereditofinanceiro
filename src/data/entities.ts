@@ -239,9 +239,9 @@ export const casinoOperators: Entity[] = [
     description: "Póquer e casino no domínio licenciado .pt.",
     badge: "Licença SRIJ 005 · Póquer & Casino",
     domain: "pokerstars.pt",
-    officialUrl: "https://www.pokerstars.pt",
+    officialUrl: "https://www.srij.turismodeportugal.pt/pt/jogos-e-apostas-online/entidades-licenciadas/",
     affiliateUrl: "",
-    ctaLabel: "Abrir site oficial →",
+    ctaLabel: "Ver licença no SRIJ",
   },
   {
     id: "888",

@@ -21,7 +21,7 @@ export function VerdictCard({
         <source srcSet={coverSrc(verdict, 1, "webp")} type="image/webp" />
         <img
           src={coverSrc(verdict, 1, "jpg")}
-          alt=""
+          alt={verdict.title}
           width={1080}
           height={1350}
           loading="lazy"
