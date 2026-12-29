@@ -52,6 +52,7 @@ export type Verdict = {
   series?: "casa-legal";
   /** Official site today. Swap this single field later if an affiliate URL is approved. */
   officialUrl?: string;
+  officialLabel?: string;
   hideIndex?: boolean;
   criteria?: VerdictCriterion[];
   /** Display name used to sort the Casa legal list. */

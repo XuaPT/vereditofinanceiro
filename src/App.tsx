@@ -212,7 +212,7 @@ function App() {
                 </div>
               </div>
 
-              <p className="responsible">+18 · Joga com moderação</p>
+              <p className="responsible">+18 | Jogue com responsabilidade.</p>
 
               <div className="card-grid">
                 {bettingOperators.map((entity) => (
@@ -236,7 +236,7 @@ function App() {
                 </div>
               </div>
 
-              <p className="responsible">+18 · Joga com moderação</p>
+              <p className="responsible">+18 | Jogue com responsabilidade.</p>
 
               <div className="card-grid">
                 {casinoOperators.map((entity) => (
@@ -280,8 +280,8 @@ function App() {
           </div>
           <p>
             Conteúdo exclusivamente informativo. Não constitui aconselhamento
-            financeiro nem incentivo ao jogo. +18 · Jogo Responsável (linha Vida
-            / SICAD).
+            financeiro nem incentivo ao jogo. +18 | Jogue com responsabilidade.
+            Linha Vida / SICAD.
           </p>
           <p className="footer-help">
             Apoio: Linha 1414 (dias úteis, 10h–18h) ·{" "}

@@ -28,6 +28,7 @@ export type Entity = {
   registerUrl?: string;
   registerLabel?: string;
   ctaLabel: string;
+  note?: string;
 };
 
 export const financeRegions = [
@@ -547,7 +548,10 @@ export const bettingOperators: Entity[] = [
   betting("uk-unibet", "Unibet", "uk", "Sports betting and casino on a UKGC-licensed remote operation.", "UKGC · Active", "https://www.unibet.co.uk", "unibet.co.uk"),
   betting("uk-888", "888", "uk", "Casino and sports betting on a UKGC-licensed remote operation.", "UKGC · Active", "https://www.888.com", "888casino.com"),
   betting("mt-leovegas", "LeoVegas", "mt", "Casino and betting under LeoVegas Gaming plc, MGA B2C licence MGA/CRP/237/2013.", "MGA · Licensed", "https://www.leovegas.com", "leovegas.com"),
-  betting("mt-betsson", "Betsson", "mt", "Casino and betting under an MGA B2C licence. The MGA seal lists betsson.com.", "MGA · Licensed", "https://www.betsson.com", "betsson.com"),
+  {
+    ...betting("mt-betsson", "Betsson", "mt", "Casino and betting under an MGA B2C licence. The MGA seal lists betsson.com.", "MGA · Licensed", "https://www.betsson.com", "betsson.com"),
+    note: "May be unavailable from some countries.",
+  },
   betting("mt-tipico", "Tipico", "mt", "Betting and casino under Tipico MGA B2C licences.", "MGA · Licensed", "https://www.tipico.com", "tipico.com"),
   betting("pt-betclic", "Betclic", "pt", "Sports betting and casino on the SRIJ-licensed .pt domain.", "SRIJ · Licensed", "https://www.betclic.pt", "betclic.pt"),
   betting("pt-bwin", "Bwin", "pt", "Sports betting and casino on the SRIJ-licensed .pt domain.", "SRIJ · Licensed", "https://www.bwin.pt", "bwin.pt"),
@@ -559,7 +563,10 @@ export const bettingOperators: Entity[] = [
   betting("pt-lebull", "LeBull", "pt", "Sports betting and casino on the SRIJ-licensed .pt domain.", "SRIJ · Licensed", "https://www.lebull.pt", "lebull.pt"),
   betting("pt-goldenpark", "GoldenPark", "pt", "Sports betting and casino on the SRIJ-licensed .pt domain.", "SRIJ · Licensed", "https://www.goldenpark.pt", "goldenpark.pt"),
   betting("pt-retabet", "Retabet", "pt", "Sports betting and casino on the SRIJ-licensed .pt domain.", "SRIJ · Licensed", "https://www.retabet.pt", "retabet.pt"),
-  betting("pt-pokerstars", "PokerStars", "pt", "Poker and casino on the SRIJ-licensed .pt domain.", "SRIJ · Licensed", "https://www.pokerstars.pt", "pokerstars.pt"),
+  {
+    ...betting("pt-pokerstars", "PokerStars", "pt", "Poker and casino on the SRIJ-licensed .pt domain.", "SRIJ · Licensed", "https://www.srij.turismodeportugal.pt/pt/jogos-e-apostas-online/entidades-licenciadas/", "pokerstars.pt"),
+    ctaLabel: "Check licence at SRIJ",
+  },
   betting("pt-888", "888", "pt", "Poker and casino on the SRIJ-licensed .pt domain.", "SRIJ · Licensed", "https://www.888.pt", "888.pt"),
   betting("pt-nossa", "Nossa Aposta", "pt", "Casino on the SRIJ-licensed .pt domain. The sports-betting licence is temporarily suspended.", "SRIJ · Casino", "https://www.nossaaposta.pt", "nossaaposta.pt"),
   betting("pt-luckia", "Luckia", "pt", "Casino on the SRIJ-licensed .pt domain. The sports-betting licence is temporarily suspended.", "SRIJ · Casino", "https://www.luckia.pt", "luckia.pt"),
@@ -569,7 +576,10 @@ export const bettingOperators: Entity[] = [
   betting("pt-vincino", "Vincino", "pt", "Casino on the SRIJ-licensed .pt domain.", "SRIJ · Casino", "https://www.vincino.pt", "vincino.pt"),
   betting("es-888", "888", "es", "Casino, poker and sports betting on DGOJ-authorised .es domains.", "DGOJ · Licensed", "https://www.888.es", "888.es"),
   betting("es-betfair", "Betfair", "es", "Sports betting on the DGOJ-authorised domain betfair.es.", "DGOJ · Licensed", "https://www.betfair.es", "betfair.es"),
-  betting("es-betway", "Betway", "es", "Sports betting and casino on the DGOJ-authorised domain betway.es.", "DGOJ · Licensed", "https://www.betway.es", "betway.es"),
+  {
+    ...betting("es-betway", "Betway", "es", "Sports betting and casino on the DGOJ-authorised domain betway.es.", "DGOJ · Licensed", "https://www.ordenaciondeljuego.es/", "betway.es"),
+    ctaLabel: "Check licence at DGOJ",
+  },
   betting("es-codere", "Codere", "es", "Sports betting and casino on DGOJ-authorised .es domains.", "DGOJ · Licensed", "https://www.codere.es", "codere.es"),
   betting("es-sportium", "Sportium", "es", "Sports betting on the DGOJ-authorised domain sportium.es.", "DGOJ · Licensed", "https://www.sportium.es", "sportium.es"),
   betting("es-bet365", "bet365", "es", "Sports betting on the DGOJ-authorised domain bet365.es.", "DGOJ · Licensed", "https://www.bet365.es", "bet365.es"),
@@ -579,7 +589,10 @@ export const bettingOperators: Entity[] = [
   betting("it-williamhill", "William Hill", "it", "Remote gambling under ADM concession 16044.", "ADM · 16044", "https://www.williamhill.it", "williamhill.it"),
   betting("it-pokerstars", "PokerStars", "it", "Poker and casino under ADM concession 16023.", "ADM · 16023", "https://www.pokerstars.it", "pokerstars.it"),
   betting("se-unibet", "Unibet", "se", "Online casino and betting under an active Spelinspektionen licence for unibet.se.", "Spelinspektionen · Active", "https://www.unibet.se", "unibet.se"),
-  betting("se-betsson", "Betsson", "se", "Online casino and betting under an active Spelinspektionen licence held by Spin Nordic Ltd for betsson.com/sv.", "Spelinspektionen · Active", "https://www.betsson.com/sv", "betsson.com/sv"),
+  {
+    ...betting("se-betsson", "Betsson", "se", "Online casino and betting under an active Spelinspektionen licence held by Spin Nordic Ltd for betsson.com/sv.", "Spelinspektionen · Active", "https://www.betsson.com/sv", "betsson.com/sv"),
+    note: "May be unavailable from some countries.",
+  },
   betting("se-leovegas", "LeoVegas", "se", "Online casino and betting under an active Spelinspektionen licence for leovegas.com.", "Spelinspektionen · Active", "https://www.leovegas.com", "leovegas.com"),
   betting("se-atg", "ATG", "se", "Online betting under an active Spelinspektionen licence for atg.se.", "Spelinspektionen · Active", "https://www.atg.se", "atg.se"),
   betting("dk-888", "888", "dk", "Online casino and betting on Spillemyndigheden-licensed .dk domains.", "Spillemyndigheden · Licensed", "https://www.888.dk", "888.dk"),

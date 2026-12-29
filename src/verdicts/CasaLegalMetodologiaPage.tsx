@@ -36,6 +36,7 @@ export function CasaLegalMetodologiaPage() {
         <h2>Índice final e semáforo</h2>
         <p>{data.rounding}</p>
         <h2>Aplicação — 29/12/2026</h2>
+        <p className="casa-legal-scroll-hint">Deslize para ver todas as colunas →</p>
         <div className="casa-legal-table-wrap">
           <table className="casa-legal-table">
             <thead>

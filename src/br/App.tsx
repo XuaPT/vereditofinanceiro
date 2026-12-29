@@ -153,6 +153,8 @@ function App() {
           </p>
         </section>
 
+        <p className="responsible">+18 | Jogue com responsabilidade.</p>
+
         <LatestVerdicts locale="br" />
 
         <aside className="notice" aria-labelledby="aviso-titulo">
