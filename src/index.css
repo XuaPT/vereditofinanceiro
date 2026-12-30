@@ -782,6 +782,118 @@ h1 {
   outline-offset: 3px;
 }
 
+.hero-compact {
+  padding-bottom: 4px;
+}
+
+.hero-compact h1 {
+  font-size: clamp(1.7rem, 6vw, 2.4rem);
+}
+
+.hero-compact .hero-lead {
+  margin-top: 10px;
+}
+
+.licensed-operators {
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid rgba(34, 197, 94, 0.28);
+  border-radius: var(--radius);
+  background: rgba(23, 27, 34, 0.92);
+}
+
+.licensed-operators h2 {
+  margin: 0 0 8px;
+}
+
+.licensed-operators-lead,
+.licensed-operators-disclosure,
+.licensed-operator-note,
+.licensed-operator-affiliate {
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+
+.licensed-operators-disclosure {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.licensed-operators-list {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.licensed-operator {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(15, 17, 21, 0.45);
+}
+
+.licensed-operator-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.licensed-operator-name {
+  color: var(--heading);
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.licensed-operator .verdict-seal {
+  margin: 0;
+  padding: 8px 10px;
+}
+
+.licensed-operator-note {
+  margin-top: 8px;
+  color: var(--heading);
+  font-size: 0.88rem;
+}
+
+.licensed-operator-affiliate {
+  margin-top: 8px;
+  color: var(--gold);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.licensed-operator-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.licensed-operator-verdict {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--heading);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.licensed-operator-actions .cta {
+  width: auto;
+  min-height: 44px;
+  padding: 0 14px;
+}
+
 .latest-verdicts {
   margin-top: 22px;
   padding: 18px;
