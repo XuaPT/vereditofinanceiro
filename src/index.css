@@ -828,6 +828,12 @@ h1 {
   font-size: 0.86rem;
 }
 
+.licensed-operators-disclosure a {
+  color: var(--heading);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .licensed-operators-list {
   display: grid;
   grid-template-columns: 1fr;
@@ -901,8 +907,13 @@ h1 {
 }
 
 .licensed-operator-affiliate {
-  color: var(--gold);
-  background: rgba(232, 200, 114, 0.12);
+  padding: 0;
+  border-radius: 0;
+  color: var(--muted);
+  background: transparent;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-decoration: none;
 }
 
 .licensed-operator-actions {

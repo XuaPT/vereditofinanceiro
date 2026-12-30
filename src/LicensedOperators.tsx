@@ -33,11 +33,13 @@ export function LicensedOperators() {
         mais baixo.
       </p>
       <p className="responsible">+18 | Jogue com responsabilidade.</p>
-      <p className="licensed-operators-disclosure">
+      <p className="licensed-operators-disclosure" id="divulgacao-afiliado">
         Alguns links desta página podem ser links de afiliado. Se abrir uma conta
         ou se registar através deles, o Veredito Financeiro pode receber uma
         comissão, sem qualquer custo adicional para si. O link da Lebull é um
-        link de afiliado.
+        link de afiliado. * Ser afiliado não altera o Índice de Transparência:
+        todas as casas são avaliadas com os{" "}
+        <a href="/vereditos/casa-legal-metodologia/">mesmos critérios públicos</a>.
       </p>
       <ul className="licensed-operators-list">
         {operators.map((operator) => {
@@ -62,7 +64,9 @@ export function LicensedOperators() {
                 </span>
               ) : null}
               {affiliate ? (
-                <span className="licensed-operator-affiliate">Link de afiliado</span>
+                <a className="licensed-operator-affiliate" href="#divulgacao-afiliado">
+                  afiliado*
+                </a>
               ) : null}
               <div className="licensed-operator-actions">
                 <a className="licensed-operator-verdict" href={verdictPath("pt", operator)}>
