@@ -1,15 +1,26 @@
 import { casaLegalVerdicts } from "./data/casa-legal";
-import { verdictPath } from "./data/verdicts";
-import { Seal } from "./verdicts/Seal";
+import { verdictPath, type Verdict } from "./data/verdicts";
 
 const operators = casaLegalVerdicts
   .filter((item) => !item.hideIndex)
-  .sort((a, b) =>
-    (a.listName || a.title).localeCompare(b.listName || b.title, "pt"),
+  .sort(
+    (a, b) =>
+      b.index - a.index ||
+      (a.listName || a.title).localeCompare(b.listName || b.title, "pt"),
   );
 
 function isLebullAffiliate(slug: string) {
   return slug === "lebull-lupa";
+}
+
+function suspensionBadge(operator: Verdict) {
+  if (operator.slug === "moosh-lupa") {
+    return "Licenças suspensas";
+  }
+  if (operator.slug === "nossa-aposta-lupa" || operator.slug === "luckia-lupa") {
+    return "Apostas suspensas";
+  }
+  return null;
 }
 
 export function LicensedOperators() {
@@ -18,8 +29,8 @@ export function LicensedOperators() {
       <p className="notice-kicker">SRIJ · Casa legal à lupa</p>
       <h2 id="licensed-operators-title">Onde apostar com licença SRIJ</h2>
       <p className="licensed-operators-lead">
-        Operadores com análise publicada na série Casa legal à lupa. O Índice de
-        Transparência e o selo são os mesmos da página de cada casa.
+        Índice de Transparência da série Casa legal à lupa, do mais alto para o
+        mais baixo.
       </p>
       <p className="responsible">+18 | Jogue com responsabilidade.</p>
       <p className="licensed-operators-disclosure">
@@ -31,20 +42,27 @@ export function LicensedOperators() {
       <ul className="licensed-operators-list">
         {operators.map((operator) => {
           const affiliate = isLebullAffiliate(operator.slug);
+          const badge = suspensionBadge(operator);
           const name = operator.listName || operator.title;
           return (
             <li key={operator.slug} className="licensed-operator">
-              <div className="licensed-operator-main">
+              <div className="licensed-operator-id">
                 <a className="licensed-operator-name" href={verdictPath("pt", operator)}>
                   {name}
                 </a>
-                <Seal verdict={operator} locale="pt" />
+                <span
+                  className={`licensed-operator-chip licensed-operator-chip-${operator.seal}`}
+                >
+                  {operator.index}/10
+                </span>
               </div>
-              {operator.notice ? (
-                <p className="licensed-operator-note">{operator.notice}</p>
+              {badge ? (
+                <span className="licensed-operator-badge" title={operator.notice}>
+                  {badge}
+                </span>
               ) : null}
               {affiliate ? (
-                <p className="licensed-operator-affiliate">Link de afiliado</p>
+                <span className="licensed-operator-affiliate">Link de afiliado</span>
               ) : null}
               <div className="licensed-operator-actions">
                 <a className="licensed-operator-verdict" href={verdictPath("pt", operator)}>
@@ -52,7 +70,7 @@ export function LicensedOperators() {
                 </a>
                 {operator.officialUrl ? (
                   <a
-                    className="cta"
+                    className="licensed-operator-site"
                     href={operator.officialUrl}
                     target="_blank"
                     rel={affiliate ? "sponsored noopener noreferrer" : "nofollow noopener"}
