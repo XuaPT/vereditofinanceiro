@@ -814,7 +814,7 @@ h1 {
 
 .licensed-operators-lead,
 .licensed-operators-disclosure {
-  margin: 0 0 8px;
+  margin: 10px 0 0;
   line-height: 1.4;
 }
 
@@ -825,7 +825,7 @@ h1 {
 .licensed-operators-lead,
 .licensed-operators-disclosure {
   color: var(--muted);
-  font-size: 0.86rem;
+  font-size: 0.78rem;
 }
 
 .licensed-operators-disclosure a {
@@ -943,6 +943,30 @@ h1 {
 .licensed-operator-site {
   background: var(--heading);
   color: #0f1115;
+}
+
+.licensed-operator-site-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.licensed-operator-star {
+  margin-left: -2px;
+  color: #0f1115;
+  background: var(--heading);
+  border-radius: 0 8px 8px 0;
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 7px 0 0;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.licensed-operator-site-wrap.is-affiliate .licensed-operator-site {
+  border-radius: 8px 0 0 8px;
+  padding-right: 2px;
 }
 
 @media (min-width: 860px) {
