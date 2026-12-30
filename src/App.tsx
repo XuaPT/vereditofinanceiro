@@ -12,6 +12,7 @@ import {
 import { ContactsSection, FooterContacts } from "./ContactLinks";
 import { contactMailto, site } from "./data/site";
 import { LocaleSwitch } from "./LocaleSwitch";
+import { LicensedOperators } from "./LicensedOperators";
 import { LatestVerdicts } from "./verdicts/LatestVerdicts";
 import { VerdictsNav } from "./verdicts/VerdictsNav";
 
@@ -110,7 +111,7 @@ function App() {
       </header>
 
       <main id="conteudo" className="shell">
-        <section className="hero" id="topo">
+        <section className="hero hero-compact" id="topo">
           <p className="eyebrow">
             <span className="eyebrow-dots" aria-hidden="true">
               <span />
@@ -125,6 +126,8 @@ function App() {
             jogo licenciadas pelo SRIJ e ferramentas de análise.
           </p>
         </section>
+
+        <LicensedOperators />
 
         <LatestVerdicts locale="pt" />
 
