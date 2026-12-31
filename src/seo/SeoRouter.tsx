@@ -1,3 +1,4 @@
+import { FerramentasRouter, setFerramentasServerPath } from "../FerramentasPages";
 import { GuiasRouter, setGuiasServerPath } from "../GuiasPages";
 import { LegalCheckPage, legalOperatorFromPath } from "../LegalCheckPage";
 import { PrivacyPage, TermsPage } from "../LegalDocPage";
@@ -10,6 +11,7 @@ export function setSeoServerPath(path: string) {
   serverPath = path;
   setServerPath(path);
   setGuiasServerPath(path);
+  setFerramentasServerPath(path);
 }
 
 export function SeoRouter() {
@@ -27,6 +29,9 @@ export function SeoRouter() {
   }
   if (normalized === "/guias" || normalized.startsWith("/guias/")) {
     return <GuiasRouter />;
+  }
+  if (normalized === "/ferramentas" || normalized.startsWith("/ferramentas/")) {
+    return <FerramentasRouter />;
   }
   const operator = legalOperatorFromPath(path);
   if (!operator) {

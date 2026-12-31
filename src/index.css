@@ -563,6 +563,79 @@ h1 {
   font-size: 1rem;
 }
 
+.ferramenta-page h2 {
+  margin: 24px 0 8px;
+  font-size: 1.15rem;
+}
+
+.ferramenta-page p,
+.ferramenta-page li {
+  line-height: 1.55;
+}
+
+.ferramenta-form,
+.ferramenta-search {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.ferramenta-form label,
+.ferramenta-search {
+  display: grid;
+  gap: 6px;
+  color: var(--heading);
+  font-weight: 700;
+}
+
+.ferramenta-form input,
+.ferramenta-form select,
+.ferramenta-search input {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #12151b;
+  color: var(--heading);
+  font: inherit;
+  font-weight: 500;
+}
+
+.ferramenta-note,
+.ferramenta-disclaimer {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.ferramenta-result {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.ferramenta-result dl {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.ferramenta-result dt {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.ferramenta-result dd {
+  margin: 2px 0 0;
+  color: var(--heading);
+  font-weight: 800;
+}
+
+.ferramenta-page a {
+  color: var(--heading);
+}
+
 .srij-banner {
   margin-bottom: 12px;
   padding: 14px 16px;
