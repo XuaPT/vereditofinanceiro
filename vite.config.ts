@@ -15,6 +15,8 @@ const verdictPages = Object.fromEntries(
       'lista-srij/index.html',
       'privacidade/index.html',
       'termos/index.html',
+      'guias/index.html',
+      'guias/**/index.html',
       '*-e-legal/index.html',
     ],
     { cwd: __dirname },

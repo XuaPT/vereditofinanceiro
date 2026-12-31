@@ -502,8 +502,65 @@ h1 {
   vertical-align: top;
 }
 
-.legal-check p {
+.legal-check p,
+.guia-page p,
+.guia-page li {
   line-height: 1.55;
+}
+
+.guia-page h2 {
+  margin: 28px 0 8px;
+  font-size: 1.15rem;
+}
+
+.guia-answer {
+  font-size: 1.05rem;
+  color: var(--heading);
+}
+
+.guia-list {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.guia-list a {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  color: inherit;
+  text-decoration: none;
+}
+
+.guia-list strong,
+.guia-list a span span {
+  display: block;
+}
+
+.guia-list strong {
+  color: var(--heading);
+  margin-bottom: 4px;
+}
+
+.guia-index {
+  flex: none;
+  min-width: 3.2rem;
+  font-weight: 800;
+}
+
+.guia-index-green { color: #86efac; }
+.guia-index-yellow { color: #fcd34d; }
+.guia-index-red { color: #fca5a5; }
+
+.guia-faq h3 {
+  margin: 16px 0 4px;
+  font-size: 1rem;
 }
 
 .srij-banner {

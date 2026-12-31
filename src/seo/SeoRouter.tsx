@@ -1,3 +1,4 @@
+import { GuiasRouter, setGuiasServerPath } from "../GuiasPages";
 import { LegalCheckPage, legalOperatorFromPath } from "../LegalCheckPage";
 import { PrivacyPage, TermsPage } from "../LegalDocPage";
 import { ListaSrijPage } from "../ListaSrijPage";
@@ -8,6 +9,7 @@ let serverPath = "/";
 export function setSeoServerPath(path: string) {
   serverPath = path;
   setServerPath(path);
+  setGuiasServerPath(path);
 }
 
 export function SeoRouter() {
@@ -22,6 +24,9 @@ export function SeoRouter() {
   }
   if (normalized === "/termos") {
     return <TermsPage />;
+  }
+  if (normalized === "/guias" || normalized.startsWith("/guias/")) {
+    return <GuiasRouter />;
   }
   const operator = legalOperatorFromPath(path);
   if (!operator) {
