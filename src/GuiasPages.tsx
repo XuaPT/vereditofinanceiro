@@ -43,6 +43,9 @@ function GuiasHeader() {
           <a className="header-nav-link" href="/guias/">
             Guias
           </a>
+          <a className="header-nav-link" href="/ferramentas/">
+            Ferramentas
+          </a>
           <VerdictsNav locale="pt" />
           <LocaleSwitch current="pt" />
         </div>

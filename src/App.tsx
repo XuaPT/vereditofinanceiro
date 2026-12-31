@@ -110,6 +110,9 @@ function App() {
             <a className="header-nav-link" href="/guias/">
               Guias
             </a>
+            <a className="header-nav-link" href="/ferramentas/">
+              Ferramentas
+            </a>
             <VerdictsNav locale="pt" />
             <LocaleSwitch current="pt" />
             <p className="handle">@vereditofinanceiro</p>
