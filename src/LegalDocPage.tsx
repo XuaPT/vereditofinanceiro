@@ -62,7 +62,10 @@ export function PrivacyPage() {
       </p>
       <h2>Formulários e newsletter</h2>
       <p>
-        O site não tem formulários nem newsletter que recolham dados pessoais.
+        O site não tem outros formulários que recolham dados pessoais. A
+        newsletter semanal pede apenas o email. O Buttondown trata esse email
+        como subcontratante, só para enviar a newsletter. Cada email inclui uma
+        ligação para cancelar a subscrição.
       </p>
       <h2>Ligações externas</h2>
       <p>
