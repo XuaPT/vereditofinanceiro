@@ -9,8 +9,8 @@ import {
   type CategoryId,
   type Entity,
 } from "./data/entities";
-import { ContactsSection, FooterContacts } from "./ContactLinks";
-import { contactMailto, site } from "./data/site";
+import { ContactsSection } from "./ContactLinks";
+import { SiteFooter } from "./SiteFooter";
 import { LocaleSwitch } from "./LocaleSwitch";
 import { LicensedOperators } from "./LicensedOperators";
 import { LatestVerdicts } from "./verdicts/LatestVerdicts";
@@ -278,32 +278,7 @@ function App() {
         <ContactsSection locale="pt" />
       </main>
 
-      <footer className="site-footer">
-        <div className="shell footer-inner">
-          <div className="brand">
-            <BrandMark />
-            <span className="brand-name">Veredito Financeiro</span>
-          </div>
-          <p>
-            Conteúdo exclusivamente informativo. Não constitui aconselhamento
-            financeiro nem incentivo ao jogo. +18 | Jogue com responsabilidade.
-            Linha Vida / SICAD.
-          </p>
-          <p className="footer-help">
-            Apoio: Linha 1414 (dias úteis, 10h–18h) ·{" "}
-            <a href="https://www.icad.pt" target="_blank" rel="noopener noreferrer">
-              icad.pt
-            </a>
-          </p>
-          {contactMailto() ? (
-            <p className="footer-contact">
-              Contacto: <a href={contactMailto()}>{site.contactEmail}</a>
-            </p>
-          ) : null}
-          <FooterContacts locale="pt" />
-          <p className="footer-handle">{site.handle} · Análise pública</p>
-        </div>
-      </footer>
+      <SiteFooter locale="pt" />
     </div>
   );
 }

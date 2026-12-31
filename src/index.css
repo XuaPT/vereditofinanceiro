@@ -731,9 +731,33 @@ h1 {
 
 .footer-help,
 .footer-contact,
-.footer-handle {
+.footer-handle,
+.footer-responsible,
+.footer-statement {
   color: var(--muted);
   font-size: 0.86rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--heading);
+}
+
+.legal-doc h2 {
+  margin: 28px 0 8px;
+  font-size: 1.15rem;
+}
+
+.legal-doc p {
+  line-height: 1.55;
 }
 
 .footer-help a,

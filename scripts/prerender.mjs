@@ -15,6 +15,8 @@ const pages = globSync(
     "br/vereditos/**/index.html",
     "en/verdicts/**/index.html",
     "lista-srij/index.html",
+    "privacidade/index.html",
+    "termos/index.html",
     "*-e-legal/index.html",
   ],
   { cwd: resolve(root, "dist") },
