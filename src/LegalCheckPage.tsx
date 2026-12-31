@@ -2,9 +2,9 @@ import { LocaleSwitch } from "./LocaleSwitch";
 import {
   SRIJ_LIST_URL,
   legalPath,
+  legalAnswer,
   licenceLine,
   srijOperators,
-  statusLine,
 } from "./data/srij-lista";
 import { verdictPath, type Verdict } from "./data/verdicts";
 import { BrandMark } from "./verdicts/BrandMark";
@@ -17,8 +17,8 @@ export function legalOperatorFromPath(pathname: string): Verdict | undefined {
 
 export function LegalCheckPage({ operator }: { operator: Verdict }) {
   const name = operator.listName || operator.title;
-  const licence = licenceLine(operator);
-  const status = statusLine(operator);
+  const licence = licenceLine(operator).replace(/^Licença — /, "");
+  const answer = legalAnswer(operator);
   const faq = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -28,7 +28,7 @@ export function LegalCheckPage({ operator }: { operator: Verdict }) {
         name: `A ${name} é legal em Portugal?`,
         acceptedAnswer: {
           "@type": "Answer",
-          text: `${licence} ${status} Índice de Transparência: ${operator.index}/10 (${operator.indexLabel}).`,
+          text: `${answer} ${licence} Índice de Transparência: ${operator.index}/10 (${operator.indexLabel}).`,
         },
       },
     ],
@@ -63,10 +63,8 @@ export function LegalCheckPage({ operator }: { operator: Verdict }) {
           <h1>A {name} é legal em Portugal?</h1>
         </section>
         <p className="responsible">+18 | Jogue com responsabilidade.</p>
-        <p>
-          A página «à lupa» da {name} indica: {licence}
-        </p>
-        <p>{status}</p>
+        <p>{answer}</p>
+        <p>{licence}</p>
         <p>
           O Índice de Transparência publicado para a {name} é {operator.index}/10
           ({operator.indexLabel}).

@@ -5,6 +5,7 @@ import {
   SITE_CHECKED,
   legalPath,
   licenceLine,
+  licenceType,
   srijOperators,
   statusLine,
 } from "./data/srij-lista";
@@ -51,13 +52,37 @@ export function ListaSrijPage() {
           </a>
           .
         </p>
-        <div className="casa-legal-table-wrap">
+        <div className="srij-list-cards">
+          {srijOperators.map((operator) => (
+            <article key={operator.slug} className="srij-list-card">
+              <h2>{operator.listName}</h2>
+              <p>
+                <strong>Tipo:</strong> {licenceType(operator)}
+              </p>
+              <p>
+                <strong>Estado:</strong> {statusLine(operator)}
+              </p>
+              <p>
+                <strong>Índice:</strong> {operator.index}/10
+              </p>
+              <p>{licenceLine(operator).replace(/^Licença — /, "")}</p>
+              <p>
+                <a href={verdictPath("pt", operator)}>Ver à lupa</a>
+                {" · "}
+                <a href={legalPath(operator)}>É legal?</a>
+              </p>
+            </article>
+          ))}
+        </div>
+        <div className="casa-legal-table-wrap srij-list-table-wrap">
           <table className="casa-legal-table srij-list-table">
             <thead>
               <tr>
                 <th>Casa</th>
-                <th>Licença</th>
+                <th>Tipo</th>
                 <th>Estado</th>
+                <th>Índice</th>
+                <th>Licença</th>
                 <th>Análise</th>
               </tr>
             </thead>
@@ -65,8 +90,10 @@ export function ListaSrijPage() {
               {srijOperators.map((operator) => (
                 <tr key={operator.slug}>
                   <td>{operator.listName}</td>
-                  <td>{licenceLine(operator).replace(/^Licença — /, "")}</td>
+                  <td>{licenceType(operator)}</td>
                   <td>{statusLine(operator)}</td>
+                  <td>{operator.index}/10</td>
+                  <td>{licenceLine(operator).replace(/^Licença — /, "")}</td>
                   <td>
                     <a href={verdictPath("pt", operator)}>Ver à lupa</a>
                     {" · "}

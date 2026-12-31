@@ -28,11 +28,44 @@ export function licenceLine(operator: Verdict) {
   return item?.text ?? "";
 }
 
-export function statusLine(operator: Verdict) {
-  if (operator.notice && /suspens/i.test(operator.notice)) {
-    return operator.notice;
+export function licenceType(operator: Verdict) {
+  const text = licenceLine(operator).toLowerCase();
+  const types: string[] = [];
+  if (text.includes("apostas à cota")) types.push("apostas à cota");
+  if (text.includes("jogos de fortuna ou azar")) {
+    types.push("jogos de fortuna ou azar");
   }
-  return licenceLine(operator);
+  if (text.includes("jogos de máquinas")) types.push("jogos de máquinas");
+  if (text.includes("bingo")) types.push("bingo");
+  return types.join(" · ");
+}
+
+export function statusLine(operator: Verdict) {
+  if (
+    operator.slug === "moosh-lupa" ||
+    operator.slug === "nossa-aposta-lupa" ||
+    operator.slug === "luckia-lupa"
+  ) {
+    return "Apostas desportivas suspensas";
+  }
+  const dates = [
+    ...licenceLine(operator).matchAll(/prorrogad[ao]s? até ([0-9/]+(?: e [0-9/]+)?)/gi),
+  ].map((match) => match[1]);
+  if (dates.length === 1) {
+    return `Ativa (prorrogada até ${dates[0]})`;
+  }
+  return "Ativa";
+}
+
+export function legalAnswer(operator: Verdict) {
+  const name = operator.listName || operator.title;
+  if (operator.slug === "moosh-lupa") {
+    return `A ${name} consta da lista do SRIJ, mas a exploração da atividade está temporariamente suspensa a pedido da entidade exploradora. As duas licenças estão assinaladas como suspensas.`;
+  }
+  if (operator.slug === "nossa-aposta-lupa" || operator.slug === "luckia-lupa") {
+    return `A ${name} tem licença do SRIJ. A exploração das apostas desportivas à cota está temporariamente suspensa a pedido da entidade exploradora. A licença de casino continua ativa.`;
+  }
+  return `Sim. A ${name} tem licença do SRIJ.`;
 }
 
 export const srijOperators = casaLegalVerdicts
