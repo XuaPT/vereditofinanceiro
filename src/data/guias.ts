@@ -61,6 +61,8 @@ const bdpFaq = "https://clientebancario.bportugal.pt/pt-pt/perguntas-frequentes"
 const bdpAlert =
   "https://clientebancario.bportugal.pt/pt-pt/noticias/alerta-tentativas-de-fraude-associadas-ofertas-de-emprego-investimentos-com-retornos";
 const bdpInstitutions = "https://clientebancario.bportugal.pt/pt-pt/instituicoes";
+const secPonzi =
+  "https://www.investor.gov/protect-your-investments/fraud/types-fraud/ponzi-scheme";
 
 export const guides: Guide[] = [
   {
@@ -81,7 +83,9 @@ export const guides: Guide[] = [
           [
             "O ",
             { text: "Regulamento da CMVM n.º 5/2019", href: cmvmCfd },
-            " descreve os CFD como instrumentos complexos. Indica que, além das taxas de transação, podem acrescer custos de spread, outros custos de financiamento e comissões. Também refere que é comum a cobrança de encargos de financiamento para manter um CFD aberto, como taxas diárias ou noturnas, às quais pode ser acrescentada uma margem comercial. Neste guia, esse encargo de financiamento é o custo de manter a posição aberta de um dia para o outro. O regulamento não usa a palavra swap.",
+            " descreve os CFD como instrumentos complexos. Indica que, além das taxas de transação, podem acrescer custos de spread, outros custos de financiamento e comissões. Também refere que é comum a cobrança de encargos de financiamento para manter um CFD aberto, como taxas diárias ou noturnas, às quais pode ser acrescentada uma margem comercial. Esse encargo é o custo de financiamento (muitas vezes chamado swap) por manter a posição aberta de um dia para o outro (",
+          { text: "CMVM", href: cmvmCfd },
+          ").",
           ],
           [
             "O mesmo ",
@@ -258,25 +262,29 @@ export const guides: Guide[] = [
     metaDescription:
       "O Portal do Cliente Bancário descreve o esquema em pirâmide: a remuneração depende de aplicações angariadas depois junto de outras pessoas.",
     answer:
-      "O Portal do Cliente Bancário descreve o esquema em pirâmide como uma aplicação inicial cuja remuneração depende das aplicações angariadas depois junto de outras pessoas. Essa página oficial não usa a palavra Ponzi. Os dois nomes são próximos, mas não são o mesmo termo nessa fonte.",
+      "Um esquema Ponzi paga os investidores existentes com o dinheiro de novos investidores. Um esquema em pirâmide propõe uma aplicação inicial cuja remuneração depende das aplicações angariadas depois junto de outras pessoas.",
     index: 1,
     indexLabel: "Muitos sinais de alerta",
     seal: "red",
     sections: [
       {
-        heading: "O que a fonte oficial descreve",
+        heading: "Ponzi e pirâmide",
         paragraphs: [
           [
-            "Nas perguntas frequentes, o ",
+            "Segundo a ",
+            { text: "SEC, em Investor.gov", href: secPonzi },
+            ", um esquema Ponzi é uma fraude de investimento que paga os investidores existentes com fundos recolhidos junto de novos investidores. Os organizadores prometem muitas vezes rendimentos elevados com pouco ou nenhum risco, mas em muitos casos o dinheiro não é investido: serve para pagar quem entrou antes. Sem ganhos legítimos, o esquema precisa de um fluxo constante de dinheiro novo e tende a colapsar quando deixa de conseguir novos investidores ou quando muitos pedem o reembolso.",
+          ],
+          [
+            "O ",
             { text: "Portal do Cliente Bancário", href: bdpFaq },
-            " descreve esquemas em pirâmide como situações em que normalmente é proposta uma aplicação inicial de dinheiro, cuja remuneração depende das aplicações que se consigam angariar no futuro junto de outras pessoas.",
+            " descreve o esquema em pirâmide de outra forma: normalmente é proposta uma aplicação inicial de dinheiro, cuja remuneração depende das aplicações que se consigam angariar no futuro junto de outras pessoas. A diferença está no mecanismo descrito por cada fonte: no Ponzi, o pagamento aos investidores anteriores sai do dinheiro dos novos; na pirâmide, a remuneração depende de angariar novas aplicações.",
           ],
           [
             "O mesmo ",
             { text: "portal", href: bdpFaq },
-            " refere propostas de aplicação de dinheiro com remunerações muito acima da média do mercado, através de contactos ao domicílio, telefónicos, por correio eletrónico ou por outros meios. Uma remuneração muito acima da média é um sinal de alerta descrito nessa fonte.",
+            " refere propostas de aplicação de dinheiro com remunerações muito acima da média do mercado. Uma remuneração muito acima da média é um sinal de alerta.",
           ],
-          "O título deste guia inclui a palavra Ponzi porque é o nome usado no carrossel. A fonte do Banco de Portugal citada aqui descreve o esquema em pirâmide e não define, nessa página, um esquema Ponzi. Por isso este texto não trata os dois nomes como sinónimos.",
         ],
       },
       {
@@ -304,9 +312,9 @@ export const guides: Guide[] = [
     ],
     faq: [
       {
-        question: "O que diz o Banco de Portugal sobre um esquema em pirâmide?",
+        question: "Um rendimento garantido é um sinal de alerta?",
         answer:
-          "O Portal do Cliente Bancário descreve o esquema em pirâmide como uma aplicação inicial cuja remuneração depende das aplicações angariadas no futuro junto de outras pessoas. Essa página não usa a palavra Ponzi.",
+          "Sim. A SEC diz que se deve desconfiar de qualquer oportunidade de investimento apresentada como garantida. O Portal do Cliente Bancário também alerta para remunerações muito acima da média do mercado.",
       },
       {
         question: "Onde se confirma se a entidade está autorizada?",
@@ -315,6 +323,7 @@ export const guides: Guide[] = [
       },
     ],
     sources: [
+      { label: "SEC, Investor.gov, Ponzi Scheme", href: secPonzi },
       { label: "Portal do Cliente Bancário, perguntas frequentes", href: bdpFaq },
       { label: "Portal do Cliente Bancário, alerta de 30/04/2024", href: bdpAlert },
       { label: "CMVM, alertas a investidores", href: cmvmAlerts },
@@ -443,7 +452,7 @@ export const guides: Guide[] = [
             { text: "registo da ESMA", href: esmaRegister },
             ", a empresa deve aparecer como empresa de investimento e com estado ativo.",
           ],
-          "Recomendação prática, e não uma regra publicada nesses termos: compare o nome legal, o país e o domínio com o que consta no registo oficial. Um nome comercial parecido não substitui essa comparação.",
+          "Dica prática: compare o nome legal, o país e o domínio com o que consta no registo oficial.",
         ],
       },
     ],
