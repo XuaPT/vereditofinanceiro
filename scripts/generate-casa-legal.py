@@ -328,6 +328,7 @@ def html_page(title: str, description: str, canonical: str, og_image: str) -> st
   <body>
     <div id="root"></div>
     <script type="module" src="/src/vereditos/main.tsx"></script>
+    <script data-goatcounter="https://vereditofinanceiro.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
 """

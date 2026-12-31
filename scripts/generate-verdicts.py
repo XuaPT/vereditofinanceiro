@@ -277,6 +277,7 @@ def html_page(
   <body>
     <div id="root"></div>
     <script type="module" src="{script}"></script>
+    <script data-goatcounter="https://vereditofinanceiro.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
 """
