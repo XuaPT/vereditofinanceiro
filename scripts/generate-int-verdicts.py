@@ -253,6 +253,7 @@ def html_page(title: str, description: str, canonical: str, og_image: str) -> st
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="google-site-verification" content="Ta1B71aJOtVVsR9uo1Ea0maUKkhgrshVhzzoL034-y4" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta
       name="viewport"

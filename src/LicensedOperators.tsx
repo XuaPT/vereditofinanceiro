@@ -26,7 +26,8 @@ export function LicensedOperators() {
       <h2 id="licensed-operators-title">Onde apostar com licença SRIJ</h2>
       <p className="licensed-operators-lead">
         Índice de Transparência da série Casa legal à lupa, do mais alto para o
-        mais baixo.
+        mais baixo.{" "}
+        <a href="/lista-srij/">Ver a lista SRIJ</a>.
       </p>
       <p className="responsible">+18 | Jogue com responsabilidade.</p>
       <ul className="licensed-operators-list">

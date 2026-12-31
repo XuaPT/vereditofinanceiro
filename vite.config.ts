@@ -8,7 +8,13 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 
 const verdictPages = Object.fromEntries(
   globSync(
-    ['vereditos/**/index.html', 'br/vereditos/**/index.html', 'en/verdicts/**/index.html'],
+    [
+      'vereditos/**/index.html',
+      'br/vereditos/**/index.html',
+      'en/verdicts/**/index.html',
+      'lista-srij/index.html',
+      '*-e-legal/index.html',
+    ],
     { cwd: __dirname },
   ).map((file) => [file.replace(/\/index\.html$/, '').replaceAll('/', '-'), resolve(__dirname, file)]),
 )
