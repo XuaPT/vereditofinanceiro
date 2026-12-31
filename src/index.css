@@ -563,6 +563,71 @@ h1 {
   font-size: 1rem;
 }
 
+.newsletter {
+  margin-top: 28px;
+  margin-bottom: 8px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.newsletter h2 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+.newsletter p {
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+
+.newsletter-form label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--heading);
+  font-weight: 700;
+}
+
+.newsletter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.newsletter-row input {
+  flex: 1 1 220px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #12151b;
+  color: var(--heading);
+  font: inherit;
+}
+
+.newsletter-row button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: #f8fafc;
+  color: #0f1115;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.newsletter-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.newsletter-note a {
+  color: var(--heading);
+}
+
 .ferramenta-page h2 {
   margin: 24px 0 8px;
   font-size: 1.15rem;
@@ -602,9 +667,14 @@ h1 {
 }
 
 .ferramenta-note,
-.ferramenta-disclaimer {
+.ferramenta-disclaimer,
+.ferramenta-warning {
   color: var(--muted);
   font-size: 0.92rem;
+}
+
+.ferramenta-warning {
+  color: #fcd34d;
 }
 
 .ferramenta-result {

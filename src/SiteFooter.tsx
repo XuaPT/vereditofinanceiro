@@ -65,6 +65,9 @@ export function SiteFooter({ locale }: { locale: VerdictLocale }) {
           <a href="/vereditos/casa-legal-metodologia/">{text.methodology}</a>
           {locale === "pt" ? <a href="/guias/">Guias</a> : null}
           {locale === "pt" ? <a href="/ferramentas/">Ferramentas</a> : null}
+          {locale === "pt" ? (
+            <a href="https://buttondown.com/vereditofinanceiro">Newsletter</a>
+          ) : null}
         </nav>
         <p>{text.disclaimer}</p>
         <p className="footer-responsible">{text.responsible}</p>

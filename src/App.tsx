@@ -10,6 +10,7 @@ import {
   type Entity,
 } from "./data/entities";
 import { ContactsSection } from "./ContactLinks";
+import { NewsletterSignup } from "./NewsletterSignup";
 import { SiteFooter } from "./SiteFooter";
 import { LocaleSwitch } from "./LocaleSwitch";
 import { LicensedOperators } from "./LicensedOperators";
@@ -284,6 +285,7 @@ function App() {
         <ContactsSection locale="pt" />
       </main>
 
+      <NewsletterSignup />
       <SiteFooter locale="pt" />
     </div>
   );
