@@ -1,9 +1,9 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   SRIJ_LIST_URL,
-  legalAnswer,
   srijOperators,
 } from "./data/srij-lista";
+import type { Verdict } from "./data/verdicts";
 import { verdictPath } from "./data/verdicts";
 import { LocaleSwitch } from "./LocaleSwitch";
 import { SiteFooter } from "./SiteFooter";
@@ -55,6 +55,24 @@ function pct(value: number) {
   return `${value.toLocaleString("pt-PT", { maximumFractionDigits: 2 })}%`;
 }
 
+export function parsePtNumber(raw: string): number | null {
+  const text = raw.trim().replace(/\s/g, "");
+  if (!text) {
+    return null;
+  }
+  let normalized = text;
+  if (text.includes(",")) {
+    normalized = text.replace(/\./g, "").replace(",", ".");
+  } else if (/^\d{1,3}(\.\d{3})+$/.test(text)) {
+    normalized = text.replace(/\./g, "");
+  }
+  if (!/^\d+(\.\d+)?$/.test(normalized)) {
+    return null;
+  }
+  const value = Number(normalized);
+  return Number.isFinite(value) ? value : null;
+}
+
 export function FerramentasIndexPage() {
   return (
     <div className="page">
@@ -79,7 +97,7 @@ export function FerramentasIndexPage() {
                 <strong>Calculadora de custos de CFD</strong>
                 <span>
                   Estima spread, comissões e financiamento a partir dos valores
-                  que introduzir.
+                  que introduzires.
                 </span>
               </span>
             </a>
@@ -112,31 +130,52 @@ export function CalculadoraCustosPage() {
   const [rate, setRate] = useState("5");
   const [days, setDays] = useState("3");
 
+  const parsed = useMemo(() => {
+    const fields = {
+      margin: parsePtNumber(margin),
+      spread: parsePtNumber(spread),
+      commission: parsePtNumber(commission),
+      rate: parsePtNumber(rate),
+      days: parsePtNumber(days),
+      price: spreadUnit === "pontos" ? parsePtNumber(price) : 0,
+    };
+    const empty = [
+      margin,
+      spread,
+      commission,
+      rate,
+      days,
+      spreadUnit === "pontos" ? price : "0",
+    ].some((value) => value.trim() === "");
+    return { fields, empty };
+  }, [margin, spread, spreadUnit, price, commission, rate, days]);
+
   const result = useMemo(() => {
-    const marginValue = Number(margin.replace(",", "."));
-    const spreadValue = Number(spread.replace(",", "."));
-    const priceValue = Number(price.replace(",", "."));
-    const commissionValue = Number(commission.replace(",", "."));
-    const rateValue = Number(rate.replace(",", "."));
-    const daysValue = Number(days.replace(",", "."));
+    const { fields, empty } = parsed;
+    if (empty) {
+      return null;
+    }
+    const marginValue = fields.margin;
+    const spreadValue = fields.spread;
+    const commissionValue = fields.commission;
+    const rateValue = fields.rate;
+    const daysValue = fields.days;
+    const priceValue = fields.price;
     if (
-      ![marginValue, spreadValue, commissionValue, rateValue, daysValue].every(
-        (value) => Number.isFinite(value) && value >= 0,
-      ) ||
-      marginValue <= 0
+      marginValue === null ||
+      spreadValue === null ||
+      commissionValue === null ||
+      rateValue === null ||
+      daysValue === null ||
+      priceValue === null ||
+      marginValue <= 0 ||
+      (spreadUnit === "pontos" && priceValue <= 0)
     ) {
       return null;
     }
     const notional = marginValue * leverage;
     const spreadFraction =
-      spreadUnit === "pct"
-        ? spreadValue / 100
-        : priceValue > 0
-          ? spreadValue / priceValue
-          : null;
-    if (spreadFraction === null) {
-      return null;
-    }
+      spreadUnit === "pct" ? spreadValue / 100 : spreadValue / priceValue;
     const spreadCost = notional * spreadFraction;
     const commissions = commissionValue * 2;
     const financing = notional * (rateValue / 100) * (daysValue / 365);
@@ -150,7 +189,7 @@ export function CalculadoraCustosPage() {
       marginShare: (total / marginValue) * 100,
       breakEven: (total / notional) * 100,
     };
-  }, [margin, leverage, spread, spreadUnit, price, commission, rate, days]);
+  }, [parsed, leverage, spreadUnit]);
 
   return (
     <div className="page">
@@ -169,6 +208,9 @@ export function CalculadoraCustosPage() {
             Estima o valor nocional, o spread, as comissões de entrada e saída e
             o custo de financiamento. A explicação destes custos está no{" "}
             <a href="/guias/custos-cfd-forex/">guia de custos de CFD e Forex</a>.
+          </p>
+          <p className="ferramenta-disclaimer">
+            Os CFD são produtos complexos e podes perder o dinheiro investido.
           </p>
         </section>
 
@@ -202,7 +244,11 @@ export function CalculadoraCustosPage() {
             <a href={CMVM_CFD} target="_blank" rel="noopener noreferrer">
               Regulamento da CMVM n.º 5/2019
             </a>{" "}
-            aplica a proteção inicial da margem correspondente.
+            exige a margem inicial correspondente a esses limites. O mesmo
+            regulamento exige o fecho da posição quando os fundos e os lucros
+            líquidos não realizados ficam abaixo de 50% da margem inicial, e a
+            proteção do saldo negativo: a tua responsabilidade fica limitada aos
+            fundos da conta de CFD junto desse distribuidor.
           </p>
           <label>
             Spread
@@ -242,7 +288,12 @@ export function CalculadoraCustosPage() {
           </label>
         </form>
 
-        {result ? (
+        {parsed.empty ? (
+          <p className="ferramenta-warning">
+            Preenche todos os campos obrigatórios. Um campo vazio não conta como
+            zero.
+          </p>
+        ) : result ? (
           <section className="ferramenta-result" aria-labelledby="resultado-titulo">
             <h2 id="resultado-titulo">Resultado ilustrativo</h2>
             <dl>
@@ -282,12 +333,14 @@ export function CalculadoraCustosPage() {
             </p>
           </section>
         ) : (
-          <p>Introduza valores válidos para ver o resultado.</p>
+          <p className="ferramenta-warning">
+            Introduz números válidos, no formato 1.000 ou 1.000,50.
+          </p>
         )}
 
         <p className="ferramenta-disclaimer">
           Valores ilustrativos. Cada corretora calcula de forma diferente.
-          Confirme no documento de informação fundamental (KID) da corretora.
+          Confirma no documento de informação fundamental (KID) da corretora.
         </p>
         <p>
           Fontes:{" "}
@@ -306,44 +359,100 @@ export function CalculadoraCustosPage() {
   );
 }
 
-function operatorDomain(officialUrl?: string) {
-  if (!officialUrl) {
-    return "";
-  }
-  try {
-    const host = new URL(officialUrl).hostname.replace(/^www\./, "");
-    if (host.includes("srij.turismodeportugal.pt")) {
-      return "";
+function fold(value: string) {
+  return value
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLocaleLowerCase("pt-PT")
+    .trim();
+}
+
+export function normalizeSearch(raw: string) {
+  let value = fold(raw);
+  value = value.replace(/^https?:\/\//, "");
+  value = value.replace(/^www\./, "");
+  value = value.split(/[/?#]/)[0] ?? "";
+  return value.replace(/\/+$/, "");
+}
+
+const citationHosts = new Set([
+  "arquivo.pt",
+  "acapo.pt",
+  "concorrencia.pt",
+  "extranet.concorrencia.pt",
+  "turismodeportugal.pt",
+  "srij.turismodeportugal.pt",
+]);
+
+function domainsFromData(operator: Verdict) {
+  const domains = new Set<string>();
+  if (operator.officialUrl) {
+    try {
+      const host = fold(new URL(operator.officialUrl).hostname.replace(/^www\./, ""));
+      if (!citationHosts.has(host) && !host.endsWith(".turismodeportugal.pt")) {
+        domains.add(host);
+      }
+    } catch {
+      // The official URL is optional and may be absent.
     }
-    return host;
-  } catch {
-    return "";
   }
+  const text = JSON.stringify(operator);
+  for (const match of text.matchAll(/\b(?:www\.)?((?:[a-z0-9-]+\.)+pt)\b/gi)) {
+    const host = fold(match[1] ?? "");
+    if (host && !citationHosts.has(host) && !host.endsWith(".turismodeportugal.pt")) {
+      domains.add(host);
+    }
+  }
+  return [...domains];
+}
+
+function namesFromData(operator: Verdict) {
+  const names = [operator.listName, operator.title]
+    .filter((value): value is string => Boolean(value))
+    .map((value) => fold(value));
+  if (operator.listName?.toLowerCase().endsWith(".pt")) {
+    names.push(fold(operator.listName.slice(0, -3)));
+  }
+  return names;
+}
+
+function licenceStatus(operator: Verdict) {
+  if (operator.slug === "moosh-lupa") {
+    return "Licença SRIJ: suspensa, segundo os dados deste site";
+  }
+  if (operator.slug === "nossa-aposta-lupa" || operator.slug === "luckia-lupa") {
+    return "Licença SRIJ: apostas desportivas suspensas; a licença de casino continua ativa, segundo os dados deste site";
+  }
+  return "Licença SRIJ: ativa, segundo os dados deste site";
 }
 
 export function CasaLegalToolPage() {
-  const [query, setQuery] = useState(() => {
-    if (typeof window === "undefined") {
-      return "";
+  const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    const fromUrl = new URLSearchParams(window.location.search).get("q");
+    if (fromUrl) {
+      setQuery(fromUrl);
     }
-    return new URLSearchParams(window.location.search).get("q") ?? "";
-  });
-  const normalized = query.trim().toLocaleLowerCase("pt-PT");
-  const matches = srijOperators.filter((operator) => {
-    if (!normalized) {
-      return false;
-    }
-    const haystack = [
-      operator.listName,
-      operator.title,
-      operator.slug,
-      operatorDomain(operator.officialUrl),
-    ]
-      .filter(Boolean)
-      .join(" ")
-      .toLocaleLowerCase("pt-PT");
-    return haystack.includes(normalized);
-  });
+  }, []);
+
+  const normalized = normalizeSearch(query);
+  const exact = normalized
+    ? srijOperators.filter((operator) => {
+        const names = namesFromData(operator);
+        const domains = domainsFromData(operator);
+        return names.includes(normalized) || domains.includes(normalized);
+      })
+    : [];
+  const similar =
+    normalized && exact.length === 0
+      ? srijOperators.filter((operator) => {
+          const haystack = [...namesFromData(operator), ...domainsFromData(operator)].join(" ");
+          return haystack.includes(normalized);
+        })
+      : [];
+  const matches = exact.length > 0 ? exact : similar;
+  const similarOnly = exact.length === 0 && similar.length > 0;
 
   return (
     <div className="page">
@@ -359,7 +468,7 @@ export function CasaLegalToolPage() {
           <p className="eyebrow">Ferramenta · SRIJ</p>
           <h1>Esta casa de apostas é legal em Portugal?</h1>
           <p className="hero-lead">
-            Pesquise uma marca ou um domínio das casas já analisadas em Casa
+            Pesquisa uma marca ou um domínio das casas já analisadas em Casa
             legal à lupa.
           </p>
         </section>
@@ -382,20 +491,29 @@ export function CasaLegalToolPage() {
             .
           </p>
         ) : null}
+        {similarOnly ? <p>Resultados parecidos</p> : null}
         {matches.map((operator) => {
           const name = operator.listName || operator.title;
-          const domain = operatorDomain(operator.officialUrl);
+          const domains = domainsFromData(operator);
           return (
             <article key={operator.slug} className="ferramenta-result">
               <h2>{name}</h2>
-              {domain ? <p>Domínio na nossa lista: {domain}</p> : null}
-              <p>Licenciada pelo SRIJ: sim, segundo os dados deste site.</p>
-              <p>{legalAnswer(operator)}</p>
+              {domains.length > 0 ? (
+                <p>Domínio nos dados deste site: {domains.join(", ")}</p>
+              ) : null}
+              <p>{licenceStatus(operator)}</p>
+              {operator.notice ? <p>{operator.notice}</p> : null}
               <p>
                 Índice de Transparência: {operator.index}/10 ({operator.indexLabel}).
               </p>
+              {operator.date ? <p>Dados verificados em {operator.date}</p> : null}
               <p>
                 <a href={verdictPath("pt", operator)}>Ver a página à lupa</a>
+              </p>
+              <p>
+                <a href={SRIJ_LIST_URL} target="_blank" rel="noopener noreferrer">
+                  Lista oficial do SRIJ
+                </a>
               </p>
             </article>
           );
