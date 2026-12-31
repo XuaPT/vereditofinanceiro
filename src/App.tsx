@@ -106,6 +106,9 @@ function App() {
             <a className="header-nav-link" href="/lista-srij/">
               Lista SRIJ
             </a>
+            <a className="header-nav-link" href="/guias/">
+              Guias
+            </a>
             <VerdictsNav locale="pt" />
             <LocaleSwitch current="pt" />
             <p className="handle">@vereditofinanceiro</p>
