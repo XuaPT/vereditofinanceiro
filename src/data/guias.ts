@@ -83,9 +83,7 @@ export const guides: Guide[] = [
           [
             "O ",
             { text: "Regulamento da CMVM n.º 5/2019", href: cmvmCfd },
-            " descreve os CFD como instrumentos complexos. Indica que, além das taxas de transação, podem acrescer custos de spread, outros custos de financiamento e comissões. Também refere que é comum a cobrança de encargos de financiamento para manter um CFD aberto, como taxas diárias ou noturnas, às quais pode ser acrescentada uma margem comercial. Esse encargo é o custo de financiamento (muitas vezes chamado swap) por manter a posição aberta de um dia para o outro (",
-          { text: "CMVM", href: cmvmCfd },
-          ").",
+            " descreve os CFD como instrumentos complexos. Indica que, além das taxas de transação, podem acrescer custos de spread, outros custos de financiamento e comissões. Também refere que é comum a cobrança de um custo de financiamento (muitas vezes chamado swap) por manter a posição aberta de um dia para o outro, como taxas diárias ou noturnas, às quais pode ser acrescentada uma margem comercial.",
           ],
           [
             "O mesmo ",
@@ -222,7 +220,7 @@ export const guides: Guide[] = [
           [
             "O ",
             { text: "Portal do Cliente Bancário", href: bdpFaq },
-            " recomenda verificar se a entidade está autorizada, não responder a contactos suspeitos e pedir a informação necessária. O mesmo portal descreve, como esquema fraudulento, propostas de aplicação de dinheiro com remunerações muito acima da média do mercado. Uma promessa desse tipo é um sinal de alerta descrito nessa fonte.",
+            " recomenda verificar se a entidade está autorizada, não responder a contactos suspeitos e pedir a informação necessária. O mesmo portal descreve, como esquema fraudulento, propostas de aplicação de dinheiro com remunerações muito acima da média do mercado. Uma promessa desse tipo é um sinal de alerta.",
           ],
           [
             "Se o curso encaminhar para abrir conta ou negociar, a autorização pode ser confirmada na lista da ",
@@ -245,7 +243,7 @@ export const guides: Guide[] = [
       {
         question: "Uma promessa de rendimento garantido no curso é um sinal de alerta?",
         answer:
-          "O Portal do Cliente Bancário descreve como esquema fraudulento a proposta de aplicação de dinheiro com remunerações muito acima da média do mercado. Essa proposta é um sinal de alerta descrito nessa fonte.",
+          "O Portal do Cliente Bancário descreve como esquema fraudulento a proposta de aplicação de dinheiro com remunerações muito acima da média do mercado. Essa proposta é um sinal de alerta.",
       },
     ],
     sources: [
@@ -272,13 +270,13 @@ export const guides: Guide[] = [
         paragraphs: [
           [
             "Segundo a ",
-            { text: "SEC, em Investor.gov", href: secPonzi },
+            { text: "SEC, o regulador dos mercados financeiros dos EUA, em Investor.gov", href: secPonzi },
             ", um esquema Ponzi é uma fraude de investimento que paga os investidores existentes com fundos recolhidos junto de novos investidores. Os organizadores prometem muitas vezes rendimentos elevados com pouco ou nenhum risco, mas em muitos casos o dinheiro não é investido: serve para pagar quem entrou antes. Sem ganhos legítimos, o esquema precisa de um fluxo constante de dinheiro novo e tende a colapsar quando deixa de conseguir novos investidores ou quando muitos pedem o reembolso.",
           ],
           [
             "O ",
             { text: "Portal do Cliente Bancário", href: bdpFaq },
-            " descreve o esquema em pirâmide de outra forma: normalmente é proposta uma aplicação inicial de dinheiro, cuja remuneração depende das aplicações que se consigam angariar no futuro junto de outras pessoas. A diferença está no mecanismo descrito por cada fonte: no Ponzi, o pagamento aos investidores anteriores sai do dinheiro dos novos; na pirâmide, a remuneração depende de angariar novas aplicações.",
+            " descreve o esquema em pirâmide como uma aplicação inicial de dinheiro cuja remuneração depende das aplicações angariadas no futuro junto de outras pessoas: no Ponzi, o pagamento a quem entrou antes sai do dinheiro dos novos investidores; na pirâmide, a remuneração depende de angariar novas aplicações.",
           ],
           [
             "O mesmo ",
