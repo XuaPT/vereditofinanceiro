@@ -10,11 +10,22 @@ export type GuideFaq = {
   answer: string;
 };
 
+export type GuidePart = string | { text: string; href: string };
+
+export type GuideParagraph = string | GuidePart[];
+
 export type GuideSection = {
   heading: string;
-  paragraphs: string[];
+  paragraphs: GuideParagraph[];
   items?: string[];
 };
+
+export function paragraphText(paragraph: GuideParagraph) {
+  if (typeof paragraph === "string") {
+    return paragraph;
+  }
+  return paragraph.map((part) => (typeof part === "string" ? part : part.text)).join("");
+}
 
 export type Guide = {
   slug: string;
@@ -55,11 +66,11 @@ export const guides: Guide[] = [
   {
     slug: "custos-cfd-forex",
     carousel: 38,
-    title: "Custos reais dos CFD e Forex: spreads, swaps e comissões",
+    title: "Custos reais dos CFD e Forex: spreads, financiamento e comissões",
     metaDescription:
-      "Custos reais dos CFD e Forex: spread, financiamento overnight e comissões, segundo a CMVM. Estes encargos reduzem o ganho e aumentam a perda.",
+      "Custos dos CFD e Forex segundo a CMVM: spread, comissões e encargos de financiamento, incluindo taxas diárias ou noturnas para manter a posição aberta.",
     answer:
-      "Uma operação de CFD ou forex pode ter spread, comissões e custos de financiamento para manter a posição aberta. A CMVM afirma que estes custos podem ser complexos e pouco transparentes, e que reduzem o desempenho da operação.",
+      "Uma operação de CFD pode ter spread, comissões e encargos de financiamento para manter a posição aberta, como taxas diárias ou noturnas. A CMVM afirma que estes custos podem ser complexos e pouco transparentes.",
     index: 6,
     indexLabel: "Atenção",
     seal: "yellow",
@@ -67,15 +78,27 @@ export const guides: Guide[] = [
       {
         heading: "Que custos podem existir",
         paragraphs: [
-          "O Regulamento da CMVM n.º 5/2019 descreve os CFD como instrumentos complexos. Indica que, além das taxas de transação, podem acrescer custos de spread, outros custos de financiamento e comissões. Também refere que é comum a cobrança de encargos de financiamento para manter um CFD aberto, como taxas diárias ou noturnas, às quais pode ser acrescentada uma margem comercial.",
-          "O mesmo regulamento diz que a margem inicial é o pagamento para entrar num CFD e que esse pagamento não inclui a comissão, as taxas de transação nem outros custos associados.",
+          [
+            "O ",
+            { text: "Regulamento da CMVM n.º 5/2019", href: cmvmCfd },
+            " descreve os CFD como instrumentos complexos. Indica que, além das taxas de transação, podem acrescer custos de spread, outros custos de financiamento e comissões. Também refere que é comum a cobrança de encargos de financiamento para manter um CFD aberto, como taxas diárias ou noturnas, às quais pode ser acrescentada uma margem comercial. Neste guia, esse encargo de financiamento é o custo de manter a posição aberta de um dia para o outro. O regulamento não usa a palavra swap.",
+          ],
+          [
+            "O mesmo ",
+            { text: "regulamento", href: cmvmCfd },
+            " diz que a margem inicial é o pagamento para entrar num CFD e que esse pagamento não inclui a comissão, as taxas de transação nem outros custos associados.",
+          ],
         ],
       },
       {
         heading: "Porque o custo altera o resultado",
         paragraphs: [
-          "A CMVM afirma que a complexidade e a variedade destes custos dificultam a avaliação do desempenho previsto de um CFD e do impacto das taxas nesse desempenho. Um resultado bruto não é o resultado depois de spread, financiamento e comissões.",
-          "Os valores concretos dependem do distribuidor, do instrumento e do tempo em que a posição fica aberta. Este guia não indica um preço de mercado: o preçário e a informação de custos da entidade autorizada é que mostram o encargo aplicável.",
+          [
+            "A ",
+            { text: "CMVM", href: cmvmCfd },
+            " afirma que a complexidade e a variedade destes custos dificultam a avaliação do desempenho previsto de um CFD e do impacto das taxas nesse desempenho.",
+          ],
+          "Os valores concretos dependem do distribuidor, do instrumento e do tempo em que a posição fica aberta. Este guia não indica um preço de mercado.",
         ],
       },
     ],
@@ -83,7 +106,7 @@ export const guides: Guide[] = [
       {
         question: "O spread é o único custo de um CFD?",
         answer:
-          "Não. A CMVM refere taxas de transação, spread, custos de financiamento, comissões e encargos para manter o CFD aberto, como taxas diárias ou noturnas.",
+          "Não. A CMVM refere taxas de transação, spread, custos de financiamento, comissões e encargos para manter o CFD aberto, como taxas diárias ou noturnas. Fonte: Regulamento da CMVM n.º 5/2019.",
       },
       {
         question: "A margem inicial inclui as comissões?",
@@ -113,15 +136,33 @@ export const guides: Guide[] = [
       {
         heading: "O que o limite 1:30 quer dizer",
         paragraphs: [
-          "A ESMA descreveu limites de alavancagem na abertura de uma posição por um cliente de retalho, de 30:1 a 2:1, conforme a volatilidade do subjacente: 30:1 nos pares de moedas principais; 20:1 nos outros pares, no ouro e nos índices principais; 10:1 nas matérias-primas que não o ouro e nos índices não principais; 5:1 nas ações individuais e noutros valores de referência; 2:1 nas criptomoedas.",
-          "O Regulamento da CMVM n.º 5/2019 traduz a proteção inicial da margem em percentagens do valor nocional. Para os pares formados por duas das moedas indicadas, a margem é 3,33%. Para ouro, índices principais e pares com pelo menos uma moeda fora dessa lista, a margem é 5%.",
+          [
+            "A ",
+            { text: "ESMA", href: esmaCfd },
+            " descreveu, em 2018, limites de alavancagem na abertura de uma posição por um cliente de retalho, de 30:1 a 2:1, conforme a volatilidade do subjacente: 30:1 nos pares de moedas principais; 20:1 nos outros pares, no ouro e nos índices principais; 10:1 nas matérias-primas que não o ouro e nos índices não principais; 5:1 nas ações individuais e noutros valores de referência; 2:1 nas criptomoedas.",
+          ],
+          [
+            "O ",
+            { text: "Regulamento da CMVM n.º 5/2019", href: cmvmCfd },
+            " traduz a proteção inicial da margem em percentagens do valor nocional. Para os pares formados por duas das moedas indicadas, a margem é 3,33%. Para ouro, índices principais e pares com pelo menos uma moeda fora dessa lista, a margem é 5%.",
+          ],
         ],
       },
       {
         heading: "Outras proteções de retalho",
         paragraphs: [
-          "A CMVM exige ainda proteção de encerramento da margem quando os fundos e os lucros líquidos não realizados ficam abaixo de metade da margem inicial, e proteção do saldo negativo: a responsabilidade do investidor não profissional fica limitada aos fundos da conta de CFD junto desse distribuidor.",
-          "A advertência de risco padrão do regulamento diz que os CFD são instrumentos complexos, com elevado risco de perda rápida devido à alavancagem, e que entre 74% e 89% das contas de investidores não profissionais perdem dinheiro quando negoceiam CFD. A ESMA publicou esse intervalo com base em análises das autoridades nacionais.",
+          [
+            "A ",
+            { text: "CMVM", href: cmvmCfd },
+            " exige ainda proteção de encerramento da margem quando os fundos e os lucros líquidos não realizados ficam abaixo de metade da margem inicial, e proteção do saldo negativo: a responsabilidade do investidor não profissional fica limitada aos fundos da conta de CFD junto desse distribuidor.",
+          ],
+          [
+            "A advertência de risco padrão do ",
+            { text: "Regulamento da CMVM n.º 5/2019", href: cmvmCfd },
+            " diz que os CFD são instrumentos complexos, com elevado risco de perda rápida devido à alavancagem, e que entre 74% e 89% das contas de investidores não profissionais perdem dinheiro quando negoceiam CFD. Esse intervalo vem da análise publicada pela ",
+            { text: "ESMA em 2018", href: esmaCfd },
+            ", com base em análises das autoridades nacionais.",
+          ],
         ],
       },
     ],
@@ -152,7 +193,7 @@ export const guides: Guide[] = [
     metaDescription:
       "Antes de pagar um curso de trading, confirme quem ensina, o que está incluído, se há promessa de rendimento e se a entidade está autorizada pela CMVM.",
     answer:
-      "Um curso de trading não é, por si, um serviço de investimento autorizado. Antes de pagar, peça por escrito quem ensina, o que o preço inclui, se há promessa de rendimento, se os resultados podem ser verificados, quais são as condições de reembolso e se alguém ganha além do preço do curso.",
+      "Antes de pagar um curso de trading, peça por escrito quem ensina, o que o preço inclui, se há promessa de rendimento, se os resultados podem ser verificados, quais são as condições de reembolso e se alguém ganha além do preço do curso. Se a proposta incluir um investimento, confirme a autorização da entidade nas listas oficiais.",
     index: 7,
     indexLabel: "Checklist útil",
     seal: "yellow",
@@ -174,67 +215,103 @@ export const guides: Guide[] = [
       {
         heading: "O que as autoridades oficiais já pedem",
         paragraphs: [
-          "O Portal do Cliente Bancário recomenda verificar se a entidade está autorizada, não responder a contactos suspeitos e pedir a informação necessária. Uma promessa de remuneração muito acima da média do mercado é um dos esquemas fraudulentos descritos nesse portal.",
-          "Se o curso encaminhar para abrir conta ou negociar, a autorização da entidade que presta o serviço de investimento confirma-se na CMVM, no Banco de Portugal quando se trate de instituição por ele supervisionada, e no registo da ESMA. Um curso pago não substitui essa verificação.",
+          [
+            "O ",
+            { text: "Portal do Cliente Bancário", href: bdpFaq },
+            " recomenda verificar se a entidade está autorizada, não responder a contactos suspeitos e pedir a informação necessária. O mesmo portal descreve, como esquema fraudulento, propostas de aplicação de dinheiro com remunerações muito acima da média do mercado. Uma promessa desse tipo é um sinal de alerta descrito nessa fonte.",
+          ],
+          [
+            "Se o curso encaminhar para abrir conta ou negociar, a autorização pode ser confirmada na lista da ",
+            { text: "CMVM", href: cmvmEntities },
+            ", na lista do ",
+            { text: "Banco de Portugal", href: bdpList },
+            " e no ",
+            { text: "registo da ESMA", href: esmaRegister },
+            ".",
+          ],
         ],
       },
     ],
     faq: [
       {
-        question: "Um curso de trading precisa de autorização da CMVM?",
+        question: "Onde se confirma a autorização de quem oferece o investimento?",
         answer:
-          "A autorização da CMVM diz respeito à prestação de serviços de intermediação financeira. Se o curso apenas vende formação, isso não prova que a formação seja adequada. Se houver recomendação ou execução de investimentos, a entidade que presta esse serviço tem de estar autorizada.",
+          "Na lista de entidades autorizadas da CMVM, na lista de instituições autorizadas do Banco de Portugal e no registo de empresas de investimento da ESMA.",
       },
       {
         question: "Uma promessa de rendimento garantido no curso é um sinal de alerta?",
         answer:
-          "Sim. O Portal do Cliente Bancário descreve como esquema fraudulento a proposta de aplicação de dinheiro com remunerações muito acima da média do mercado.",
+          "O Portal do Cliente Bancário descreve como esquema fraudulento a proposta de aplicação de dinheiro com remunerações muito acima da média do mercado. Essa proposta é um sinal de alerta descrito nessa fonte.",
       },
     ],
     sources: [
       { label: "Portal do Cliente Bancário, perguntas frequentes", href: bdpFaq },
       { label: "CMVM, entidades autorizadas", href: cmvmEntities },
       { label: "Banco de Portugal, instituições autorizadas", href: bdpList },
+      { label: "ESMA Registers, empresas de investimento", href: esmaRegister },
     ],
   },
   {
     slug: "rendimento-garantido-ponzi",
     carousel: 41,
-    title: "Rendimento garantido: como reconhecer um esquema Ponzi",
+    title: "Rendimento garantido: esquema em pirâmide e esquema Ponzi",
     metaDescription:
-      "Rendimento garantido pode ser um esquema em pirâmide. O Portal do Cliente Bancário explica que a remuneração depende de novos participantes.",
+      "O Portal do Cliente Bancário descreve o esquema em pirâmide: a remuneração depende de aplicações angariadas depois junto de outras pessoas.",
     answer:
-      "Um esquema em pirâmide, também chamado Ponzi, propõe uma aplicação inicial cuja remuneração depende das aplicações angariadas depois junto de outras pessoas. O Portal do Cliente Bancário inclui este esquema entre as fraudes e recomenda confirmar se a entidade está autorizada.",
+      "O Portal do Cliente Bancário descreve o esquema em pirâmide como uma aplicação inicial cuja remuneração depende das aplicações angariadas depois junto de outras pessoas. Essa página oficial não usa a palavra Ponzi. Os dois nomes são próximos, mas não são o mesmo termo nessa fonte.",
     index: 1,
     indexLabel: "Muitos sinais de alerta",
     seal: "red",
     sections: [
       {
-        heading: "Como o esquema é descrito",
+        heading: "O que a fonte oficial descreve",
         paragraphs: [
-          "Nas perguntas frequentes, o Portal do Cliente Bancário descreve esquemas em pirâmide como situações em que normalmente é proposta uma aplicação inicial de dinheiro, cuja remuneração depende das aplicações que se consigam angariar no futuro junto de outras pessoas.",
-          "O mesmo portal refere propostas de aplicação de dinheiro com remunerações muito acima da média do mercado, através de contactos ao domicílio, telefónicos, por correio eletrónico ou por outros meios.",
+          [
+            "Nas perguntas frequentes, o ",
+            { text: "Portal do Cliente Bancário", href: bdpFaq },
+            " descreve esquemas em pirâmide como situações em que normalmente é proposta uma aplicação inicial de dinheiro, cuja remuneração depende das aplicações que se consigam angariar no futuro junto de outras pessoas.",
+          ],
+          [
+            "O mesmo ",
+            { text: "portal", href: bdpFaq },
+            " refere propostas de aplicação de dinheiro com remunerações muito acima da média do mercado, através de contactos ao domicílio, telefónicos, por correio eletrónico ou por outros meios. Uma remuneração muito acima da média é um sinal de alerta descrito nessa fonte.",
+          ],
+          "O título deste guia inclui a palavra Ponzi porque é o nome usado no carrossel. A fonte do Banco de Portugal citada aqui descreve o esquema em pirâmide e não define, nessa página, um esquema Ponzi. Por isso este texto não trata os dois nomes como sinónimos.",
         ],
       },
       {
         heading: "O que fazer perante um contacto",
         paragraphs: [
-          "O Portal do Cliente Bancário recomenda verificar se a entidade está autorizada pelo Banco de Portugal, não responder a contactos suspeitos ou de fontes desconhecidas e pedir a informação necessária. Se houver dúvida, a operação não deve avançar.",
-          "Quando a proposta envolve instrumentos financeiros, a lista de entidades autorizadas e os alertas da CMVM são a fonte para confirmar se quem oferece o investimento pode prestar esse serviço em Portugal. A CMVM publica alertas sobre entidades não autorizadas.",
-          "O Banco de Portugal publicou também, no Portal do Cliente Bancário, um alerta de 30 de abril de 2024 sobre tentativas de fraude associadas a investimentos com retornos avultados.",
+          [
+            "O ",
+            { text: "Portal do Cliente Bancário", href: bdpFaq },
+            " recomenda verificar se a entidade está autorizada pelo Banco de Portugal, não responder a contactos suspeitos ou de fontes desconhecidas e pedir a informação necessária. Se houver dúvida, a operação não deve avançar.",
+          ],
+          [
+            "A ",
+            { text: "CMVM", href: cmvmAlerts },
+            " publica alertas sobre entidades não autorizadas. A lista de entidades autorizadas está no ",
+            { text: "sítio da CMVM", href: cmvmEntities },
+            ".",
+          ],
+          [
+            "O Portal do Cliente Bancário publicou um ",
+            { text: "alerta de 30 de abril de 2024", href: bdpAlert },
+            " sobre tentativas de fraude associadas a investimentos com retornos avultados.",
+          ],
         ],
       },
     ],
     faq: [
       {
-        question: "Um rendimento apresentado como garantido pode ser um esquema em pirâmide?",
+        question: "O que diz o Banco de Portugal sobre um esquema em pirâmide?",
         answer:
-          "Pode. O Portal do Cliente Bancário descreve o esquema em pirâmide como uma aplicação cuja remuneração depende de novas aplicações angariadas junto de outras pessoas, e alerta para remunerações muito acima da média do mercado.",
+          "O Portal do Cliente Bancário descreve o esquema em pirâmide como uma aplicação inicial cuja remuneração depende das aplicações angariadas no futuro junto de outras pessoas. Essa página não usa a palavra Ponzi.",
       },
       {
         question: "Onde se confirma se a entidade está autorizada?",
         answer:
-          "No Banco de Portugal, para instituições por ele supervisionadas, e na CMVM, para intermediários financeiros. O Portal do Cliente Bancário remete para a lista de instituições autorizadas.",
+          "O Portal do Cliente Bancário remete para a lista de instituições autorizadas do Banco de Portugal. A CMVM publica a lista de intermediários financeiros autorizados.",
       },
     ],
     sources: [
@@ -251,7 +328,7 @@ export const guides: Guide[] = [
     metaDescription:
       "Copy trading copia as operações de outro trader. A ESMA exige informação equilibrada sobre riscos, custos e desempenho passado.",
     answer:
-      "Copy trading permite negociar copiando as operações de outro trader. A ESMA diz que a informação, incluindo a publicidade, tem de ser correta, clara e não enganosa, e que os benefícios não podem ser apresentados sem os riscos. A plataforma pode cobrar custos, e o trader copiado pode ser remunerado.",
+      "Copy trading permite negociar copiando as operações de outro trader. A ESMA diz que a informação, incluindo a publicidade, tem de ser correta, clara e não enganosa, e que os benefícios devem ter o mesmo destaque que os riscos. A empresa de investimento deve informar o cliente de retalho sobre os custos, e o trader copiado pode ser remunerado.",
     index: 5,
     indexLabel: "Atenção",
     seal: "yellow",
@@ -259,16 +336,36 @@ export const guides: Guide[] = [
       {
         heading: "O que é o serviço",
         paragraphs: [
-          "No briefing de supervisão de 30 de março de 2023, a ESMA descreve o copy trading como um serviço em que o cliente copia operações de outro trader, muitas vezes de forma automática. Esse trader é também designado fornecedor de sinal.",
-          "A ESMA espera que a firma informe o cliente sobre o serviço e os riscos, e que a publicidade seja equilibrada: se refere benefícios, deve indicar os riscos com o mesmo destaque.",
+          [
+            "No ",
+            { text: "briefing de supervisão de 30 de março de 2023", href: esmaCopy },
+            ", a ESMA descreve o copy trading como um serviço em que o cliente copia operações de outro trader, muitas vezes de forma automática. Esse trader é também designado fornecedor de sinal.",
+          ],
+          [
+            "A ",
+            { text: "ESMA", href: esmaCopy },
+            " espera que a empresa de investimento informe o cliente sobre o serviço e os riscos, e que a publicidade seja equilibrada: se refere benefícios, deve indicar os riscos com o mesmo destaque.",
+          ],
         ],
       },
       {
         heading: "Custos, remuneração e desempenho",
         paragraphs: [
-          "A ESMA recorda que a firma deve informar o cliente de retalho sobre todos os custos e encargos do serviço e do instrumento, antes da prestação do serviço ou da operação, nos termos aplicáveis.",
-          "O briefing indica que podem existir conflitos de interesses quando o trader copiado recebe remuneração da firma, e que essa remuneração pode ser fixa ou variável. O cliente deve poder perceber quem é pago, e como.",
-          "Se a firma mostrar desempenho passado, a ESMA diz que essa informação deve ser uma representação fiel, não deve ser o elemento mais destacado da comunicação e deve indicar o método de cálculo. Um ranking que mostre só ganhos recentes, sem o período completo e sem custos, não cumpre essa exigência de representação fiel. O briefing também diz que previsões futuras não são um indicador fiável do desempenho futuro.",
+          [
+            "A ",
+            { text: "ESMA", href: esmaCopy },
+            " recorda que a empresa de investimento deve informar o cliente de retalho sobre todos os custos e encargos do serviço e do instrumento, antes da prestação do serviço ou da operação, nos termos aplicáveis.",
+          ],
+          [
+            "O ",
+            { text: "briefing", href: esmaCopy },
+            " indica que podem existir conflitos de interesses quando o trader copiado recebe remuneração da empresa de investimento.",
+          ],
+          [
+            "Se a empresa de investimento mostrar desempenho passado, a ",
+            { text: "ESMA", href: esmaCopy },
+            " diz que essa informação deve ser uma representação fiel. Como exemplo, o briefing indica que o desempenho passado não deve ser o elemento mais destacado da comunicação e deve cobrir os cinco anos anteriores, ou um período menor se o serviço existir há menos de cinco anos, desde que assente num período completo de 12 meses. A empresa deve explicar o método de cálculo. Se mostrar desempenho bruto, deve divulgar o efeito de comissões, taxas ou outros encargos. O briefing também diz que previsões futuras não são um indicador fiável do desempenho futuro.",
+          ],
         ],
       },
     ],
@@ -281,7 +378,7 @@ export const guides: Guide[] = [
       {
         question: "O trader copiado pode ser pago?",
         answer:
-          "Sim. O briefing da ESMA refere que o trader copiado pode receber remuneração da firma e que isso pode criar conflitos de interesses.",
+          "O briefing da ESMA refere que o trader copiado pode receber remuneração da empresa de investimento e que isso pode criar conflitos de interesses.",
       },
     ],
     sources: [
@@ -300,9 +397,9 @@ export const guides: Guide[] = [
     carousel: 43,
     title: "Como verificar se uma corretora é autorizada",
     metaDescription:
-      "Para verificar uma corretora, consulte a CMVM, o Banco de Portugal e o registo da ESMA. O nome legal, o país, o registo e o domínio têm de coincidir.",
+      "Para verificar uma corretora, consulte a lista da CMVM, a lista do Banco de Portugal e o registo de empresas de investimento da ESMA.",
     answer:
-      "Antes de entregar dinheiro, confirme a autorização em três sítios oficiais: a lista da CMVM, a lista do Banco de Portugal quando a entidade for uma instituição por ele supervisionada, e o registo da ESMA. O nome legal, o país, o estado do registo e o domínio têm de coincidir com o que lhe foi apresentado.",
+      "Antes de entregar dinheiro, confirme a autorização na lista da CMVM, na lista do Banco de Portugal quando a entidade for uma instituição por ele supervisionada, e no registo da ESMA.",
     index: 9,
     indexLabel: "Verificação essencial",
     seal: "green",
@@ -310,22 +407,43 @@ export const guides: Guide[] = [
       {
         heading: "CMVM",
         paragraphs: [
-          "A CMVM publica as entidades autorizadas ou registadas para intermediação financeira em Portugal, incluindo empresas de investimento em livre prestação de serviços. A ficha da entidade indica os serviços autorizados e os sítios onde o investidor pode movimentar a conta.",
-          "A CMVM publica também alertas sobre entidades não autorizadas. Não aparecer num alerta não prova que a entidade esteja autorizada: a confirmação faz-se na lista de autorizadas. Escreva o endereço oficial; não use um link enviado por mensagem ou anúncio.",
+          [
+            "A ",
+            { text: "CMVM", href: "https://www.gov.pt/servicos/consultar-a-informacao-sobre-intermediarios-financeiros" },
+            " divulga, para cada intermediário financeiro, os serviços de investimento que está autorizado a prestar e os sítios onde os investidores podem movimentar as contas. A lista de entidades autorizadas está no ",
+            { text: "sítio da CMVM", href: cmvmEntities },
+            ".",
+          ],
+          [
+            "A CMVM publica também ",
+            { text: "alertas", href: cmvmAlerts },
+            " sobre entidades não autorizadas. A confirmação da autorização faz-se na lista de entidades autorizadas.",
+          ],
         ],
       },
       {
         heading: "Banco de Portugal",
         paragraphs: [
-          "O Portal do Cliente Bancário diz que, antes de contratar, o cliente deve confirmar que a instituição está registada no Banco de Portugal e pode exercer a atividade em causa. A listagem de instituições autorizadas está no sítio do Banco de Portugal.",
-          "Uma corretora que presta serviços de investimento pode estar sujeita à CMVM mesmo quando também é instituição de crédito. Consulte o registo que corresponde ao serviço oferecido.",
+          [
+            "O ",
+            { text: "Portal do Cliente Bancário", href: bdpInstitutions },
+            " diz que, antes de contratar, o cliente deve confirmar que a instituição está registada no Banco de Portugal e pode exercer a atividade em causa. A listagem está no ",
+            { text: "sítio do Banco de Portugal", href: bdpList },
+            ".",
+          ],
         ],
       },
       {
         heading: "Registo da ESMA e país de origem",
         paragraphs: [
-          "A ESMA diz que uma firma só pode prestar serviços de investimento se estiver autorizada por um regulador da União Europeia. No registo da ESMA, a firma deve aparecer como empresa de investimento e com estado ativo.",
-          "Confirme também o regulador do país de origem. O nome legal, o país, o número ou estado do registo e o domínio têm de ser os mesmos. Um nome comercial parecido, ou um domínio diferente do que consta no registo, não chega.",
+          [
+            "A ",
+            { text: "ESMA", href: esmaRegulated },
+            " diz que uma empresa só pode prestar serviços de investimento se estiver autorizada por um regulador da União Europeia. No ",
+            { text: "registo da ESMA", href: esmaRegister },
+            ", a empresa deve aparecer como empresa de investimento e com estado ativo.",
+          ],
+          "Recomendação prática, e não uma regra publicada nesses termos: compare o nome legal, o país e o domínio com o que consta no registo oficial. Um nome comercial parecido não substitui essa comparação.",
         ],
       },
     ],
@@ -338,11 +456,15 @@ export const guides: Guide[] = [
       {
         question: "Se a entidade não aparece nos alertas da CMVM, está autorizada?",
         answer:
-          "Não necessariamente. Os alertas não são a lista completa. A autorização confirma-se na lista de entidades autorizadas.",
+          "A autorização confirma-se na lista de entidades autorizadas da CMVM. Os alertas são uma lista separada de entidades não autorizadas.",
       },
     ],
     sources: [
       { label: "CMVM, entidades autorizadas", href: cmvmEntities },
+      {
+        label: "gov.pt, informação sobre intermediários financeiros",
+        href: "https://www.gov.pt/servicos/consultar-a-informacao-sobre-intermediarios-financeiros",
+      },
       { label: "CMVM, alertas a investidores", href: cmvmAlerts },
       { label: "Banco de Portugal, instituições autorizadas", href: bdpList },
       { label: "Portal do Cliente Bancário, instituições", href: bdpInstitutions },
@@ -365,15 +487,27 @@ export const guides: Guide[] = [
       {
         heading: "O que a ESMA diz sobre IA e investimento",
         paragraphs: [
-          "No aviso de 2025 sobre o uso de inteligência artificial para investir, a ESMA afirma que ferramentas públicas de IA não estão autorizadas nem supervisionadas por reguladores financeiros e não têm obrigação de agir no interesse do investidor.",
-          "A ESMA diz também que sítios e aplicações que vendem sinais gerados por IA, muitas vezes mediante mensalidades, podem afirmar uma capacidade de prever preços. A negociação é arriscada e prever movimentos de preços é extremamente difícil, se não impossível. A ESMA recomenda não confiar em promessas de rendimentos excessivamente elevados.",
+          [
+            "No ",
+            { text: "aviso de 2025", href: esmaAi },
+            " sobre o uso de inteligência artificial para investir, a ESMA afirma que ferramentas públicas de IA não estão autorizadas nem supervisionadas por reguladores financeiros e não têm obrigação de agir no interesse do investidor.",
+          ],
+          [
+            "A ",
+            { text: "ESMA", href: esmaAi },
+            " diz também que sítios e aplicações que vendem sinais gerados por IA, muitas vezes mediante mensalidades, podem afirmar uma capacidade de prever preços. A negociação é arriscada e prever movimentos de preços é extremamente difícil, se não impossível. A ESMA recomenda não confiar em promessas de rendimentos excessivamente elevados.",
+          ],
         ],
       },
       {
         heading: "Backtest e resultados passados",
         paragraphs: [
           "Um backtest aplica uma regra a dados passados. Mostra um resultado simulado nesse período. Não é uma conta real e pode estar ajustado aos mesmos dados usados para escolher a regra.",
-          "A ESMA, no briefing sobre copy trading, exige que o desempenho passado seja apresentado de forma fiel e que o desempenho simulado não seja usado como se fosse um resultado futuro fiável. A mesma cautela aplica-se a um bot: resultados passados, reais ou simulados, não garantem resultados futuros.",
+          [
+            "A ",
+            { text: "ESMA", href: esmaCopy },
+            ", no briefing sobre copy trading, diz que o desempenho passado deve ser uma representação fiel e que a informação sobre desempenho futuro não deve basear-se em desempenho passado simulado. Resultados passados não são um indicador fiável de resultados futuros.",
+          ],
         ],
       },
     ],

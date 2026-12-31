@@ -1,4 +1,30 @@
-import { guideFromPath, guidePath, guides, type Guide } from "./data/guias";
+import {
+  guideFromPath,
+  guidePath,
+  guides,
+  paragraphText,
+  type Guide,
+  type GuideParagraph,
+} from "./data/guias";
+
+function GuideText({ paragraph }: { paragraph: GuideParagraph }) {
+  if (typeof paragraph === "string") {
+    return <>{paragraph}</>;
+  }
+  return (
+    <>
+      {paragraph.map((part, index) =>
+        typeof part === "string" ? (
+          <span key={`${part}-${index}`}>{part}</span>
+        ) : (
+          <a key={part.href + part.text} href={part.href} target="_blank" rel="noopener noreferrer">
+            {part.text}
+          </a>
+        ),
+      )}
+    </>
+  );
+}
 import { LocaleSwitch } from "./LocaleSwitch";
 import { SiteFooter } from "./SiteFooter";
 import { BrandMark } from "./verdicts/BrandMark";
@@ -99,7 +125,9 @@ export function GuiaPage({ guide }: { guide: Guide }) {
           <section key={section.heading}>
             <h2>{section.heading}</h2>
             {section.paragraphs.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+              <p key={paragraphText(paragraph)}>
+                <GuideText paragraph={paragraph} />
+              </p>
             ))}
             {section.items ? (
               <ol>
