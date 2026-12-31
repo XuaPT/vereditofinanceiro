@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { ContactsSection, FooterContacts } from "../ContactLinks";
-import { contactMailto, site } from "../data/site";
+import { ContactsSection } from "../ContactLinks";
+import { SiteFooter } from "../SiteFooter";
 import type { VerdictLocale } from "../data/verdicts";
 import { LocaleSwitch } from "../LocaleSwitch";
 import { BrandMark } from "./BrandMark";
@@ -40,23 +40,7 @@ export function VerdictChrome({
         {children}
         <ContactsSection locale={locale} />
       </main>
-      <footer className="site-footer">
-        <div className="shell footer-inner">
-          <div className="brand">
-            <BrandMark />
-            <span className="brand-name">Veredito Financeiro</span>
-          </div>
-          <p>{copy.disclaimer}</p>
-          {contactMailto() ? (
-            <p className="footer-contact">
-              {locale === "en" ? "Contact" : locale === "br" ? "Contato" : "Contacto"}:{" "}
-              <a href={contactMailto()}>{site.contactEmail}</a>
-            </p>
-          ) : null}
-          <FooterContacts locale={locale} />
-          <p className="footer-handle">{site.handle} · {locale === "en" ? "Public analysis" : "Análise pública"}</p>
-        </div>
-      </footer>
+      <SiteFooter locale={locale} />
     </div>
   );
 }

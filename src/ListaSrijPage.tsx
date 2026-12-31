@@ -10,6 +10,7 @@ import {
   statusLine,
 } from "./data/srij-lista";
 import { verdictPath } from "./data/verdicts";
+import { SiteFooter } from "./SiteFooter";
 import { BrandMark } from "./verdicts/BrandMark";
 import { VerdictsNav } from "./verdicts/VerdictsNav";
 
@@ -106,6 +107,7 @@ export function ListaSrijPage() {
         </div>
         <p>Última atualização desta página: {SITE_CHECKED}.</p>
       </main>
+      <SiteFooter locale="pt" />
     </div>
   );
 }

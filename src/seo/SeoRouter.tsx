@@ -1,4 +1,5 @@
 import { LegalCheckPage, legalOperatorFromPath } from "../LegalCheckPage";
+import { PrivacyPage, TermsPage } from "../LegalDocPage";
 import { ListaSrijPage } from "../ListaSrijPage";
 import { setServerPath } from "../verdicts/VerdictRouter";
 
@@ -12,8 +13,15 @@ export function setSeoServerPath(path: string) {
 export function SeoRouter() {
   const path =
     typeof window === "undefined" ? serverPath : window.location.pathname;
-  if (path.replace(/\/+$/, "") === "/lista-srij") {
+  const normalized = path.replace(/\/+$/, "");
+  if (normalized === "/lista-srij") {
     return <ListaSrijPage />;
+  }
+  if (normalized === "/privacidade") {
+    return <PrivacyPage />;
+  }
+  if (normalized === "/termos") {
+    return <TermsPage />;
   }
   const operator = legalOperatorFromPath(path);
   if (!operator) {

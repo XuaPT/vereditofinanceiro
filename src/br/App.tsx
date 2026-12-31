@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from "react";
-import { ContactsSection, FooterContacts } from "../ContactLinks";
+import { ContactsSection } from "../ContactLinks";
+import { SiteFooter } from "../SiteFooter";
 import { LocaleSwitch } from "../LocaleSwitch";
 import { LatestVerdicts } from "../verdicts/LatestVerdicts";
 import { VerdictsNav } from "../verdicts/VerdictsNav";
@@ -12,7 +13,6 @@ import {
   type CategoryId,
   type Entity,
 } from "../data/br-entities";
-import { contactMailto, site } from "../data/site";
 
 type FilterId = "todas" | CategoryId;
 
@@ -362,25 +362,7 @@ function App() {
         <ContactsSection locale="br" />
       </main>
 
-      <footer className="site-footer">
-        <div className="shell footer-inner">
-          <div className="brand">
-            <BrandMark />
-            <span className="brand-name">Veredito Financeiro</span>
-          </div>
-          <p>
-            Conteúdo exclusivamente informativo. Não constitui recomendação de
-            investimento nem aconselhamento financeiro.
-          </p>
-          {contactMailto() ? (
-            <p className="footer-contact">
-              Contato: <a href={contactMailto()}>{site.contactEmail}</a>
-            </p>
-          ) : null}
-          <FooterContacts locale="br" />
-          <p className="footer-handle">{site.handle} · Análise pública</p>
-        </div>
-      </footer>
+      <SiteFooter locale="br" />
     </div>
   );
 }

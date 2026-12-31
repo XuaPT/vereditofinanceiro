@@ -7,6 +7,7 @@ import {
   srijOperators,
 } from "./data/srij-lista";
 import { verdictPath, type Verdict } from "./data/verdicts";
+import { SiteFooter } from "./SiteFooter";
 import { BrandMark } from "./verdicts/BrandMark";
 import { VerdictsNav } from "./verdicts/VerdictsNav";
 
@@ -80,6 +81,7 @@ export function LegalCheckPage({ operator }: { operator: Verdict }) {
           .
         </p>
       </main>
+      <SiteFooter locale="pt" />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from "react";
-import { ContactsSection, FooterContacts } from "../ContactLinks";
+import { ContactsSection } from "../ContactLinks";
+import { SiteFooter } from "../SiteFooter";
 import { LocaleSwitch } from "../LocaleSwitch";
 import { LatestVerdicts } from "../verdicts/LatestVerdicts";
 import { VerdictsNav } from "../verdicts/VerdictsNav";
@@ -14,7 +15,6 @@ import {
   type CategoryId,
   type Entity,
 } from "../data/global-entities";
-import { contactMailto, site } from "../data/site";
 
 type FilterId = "all" | CategoryId;
 
@@ -73,7 +73,7 @@ function EntityCard({ entity }: { entity: Entity }) {
           {entity.registerLabel ?? "Check official register"}
         </a>
       ) : null}
-      {href ? (
+      {entity.category === "betting" ? null : href ? (
         <a
           className="cta"
           href={href}
@@ -261,8 +261,9 @@ function App() {
                 <div>
                   <h2 id="betting-title">Betting, only where legal</h2>
                   <p>
-                    Gambling laws vary by country — only use operators licensed
-                    where you live. Confirm the current licence on the official
+                    Gambling laws vary by country. These names are listed for
+                    information only. This page does not link to gambling
+                    operators. Confirm the current licence on the official
                     register for that jurisdiction.
                   </p>
                 </div>
@@ -394,26 +395,7 @@ function App() {
         <ContactsSection locale="en" />
       </main>
 
-      <footer className="site-footer">
-        <div className="shell footer-inner">
-          <div className="brand">
-            <BrandMark />
-            <span className="brand-name">Veredito Financeiro</span>
-          </div>
-          <p>
-            Informational content only. Not financial advice. Gambling laws
-            vary by country — only use operators licensed where you live. 18+
-            or the local legal age.
-          </p>
-          {contactMailto() ? (
-            <p className="footer-contact">
-              Contact: <a href={contactMailto()}>{site.contactEmail}</a>
-            </p>
-          ) : null}
-          <FooterContacts locale="en" />
-          <p className="footer-handle">{site.handle} · Public analysis</p>
-        </div>
-      </footer>
+      <SiteFooter locale="en" />
     </div>
   );
 }
