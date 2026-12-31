@@ -4,8 +4,16 @@ import { CasaLegalMetodologiaPage } from "./CasaLegalMetodologiaPage";
 import { VerdictDetailPage } from "./VerdictDetailPage";
 import { VerdictIndexPage } from "./VerdictIndexPage";
 
+let serverPath = "/";
+
+export function setServerPath(path: string) {
+  serverPath = path;
+}
+
 function currentSlug(locale: VerdictLocale): string | null {
-  const path = window.location.pathname.replace(/\/+$/, "");
+  const raw =
+    typeof window === "undefined" ? serverPath : window.location.pathname;
+  const path = raw.replace(/\/+$/, "");
   if (locale === "pt") {
     const match = path.match(/^\/vereditos\/([^/]+)$/);
     return match?.[1] ?? null;

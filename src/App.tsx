@@ -103,6 +103,9 @@ function App() {
             <span className="brand-name">Veredito Financeiro</span>
           </a>
           <div className="header-meta">
+            <a className="header-nav-link" href="/lista-srij/">
+              Lista SRIJ
+            </a>
             <VerdictsNav locale="pt" />
             <LocaleSwitch current="pt" />
             <p className="handle">@vereditofinanceiro</p>
