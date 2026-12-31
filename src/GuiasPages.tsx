@@ -26,6 +26,7 @@ function GuideText({ paragraph }: { paragraph: GuideParagraph }) {
   );
 }
 import { LocaleSwitch } from "./LocaleSwitch";
+import { NewsletterSignup } from "./NewsletterSignup";
 import { SiteFooter } from "./SiteFooter";
 import { BrandMark } from "./verdicts/BrandMark";
 import { VerdictsNav } from "./verdicts/VerdictsNav";
@@ -83,6 +84,7 @@ export function GuiasIndexPage() {
           ))}
         </ul>
       </main>
+      <NewsletterSignup />
       <SiteFooter locale="pt" />
     </div>
   );
@@ -168,6 +170,7 @@ export function GuiaPage({ guide }: { guide: Guide }) {
           </ul>
         </section>
       </main>
+      <NewsletterSignup />
       <SiteFooter locale="pt" />
     </div>
   );
