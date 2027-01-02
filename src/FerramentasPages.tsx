@@ -23,7 +23,7 @@ const leverages = [
   { value: 30, label: "1:30" },
 ] as const;
 
-function FerramentasHeader() {
+export function FerramentasHeader() {
   return (
     <header className="site-header">
       <div className="shell header-inner">
@@ -85,9 +85,8 @@ export function FerramentasIndexPage() {
           <p className="eyebrow">Portugal · Ferramentas</p>
           <h1>Ferramentas</h1>
           <p className="hero-lead">
-            Duas ferramentas no próprio site: uma calculadora ilustrativa de
-            custos de CFD e uma pesquisa das casas já analisadas em Casa legal à
-            lupa.
+            Ferramentas no próprio site: custos de CFD, casas licenciadas, IRS,
+            juros compostos, comissões, odds, alertas e tamanho da posição.
           </p>
         </section>
         <ul className="guia-list">
@@ -99,6 +98,54 @@ export function FerramentasIndexPage() {
                   Estima spread, comissões e financiamento a partir dos valores
                   que introduzires.
                 </span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/ferramentas/simulador-mais-valias-irs/">
+              <span>
+                <strong>Simulador de IRS sobre mais-valias</strong>
+                <span>Compara a taxa de 28% com o englobamento, para rendimentos de 2026.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/ferramentas/juros-compostos-etf/">
+              <span>
+                <strong>Juros compostos e ETF</strong>
+                <span>Projeta entregas, custos, inflação e imposto ilustrativo.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/ferramentas/simulador-comissoes-fundos-ppr/">
+              <span>
+                <strong>Comissões de fundos e PPR</strong>
+                <span>Compara duas comissões anuais e a diferença em euros.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/ferramentas/calculadora-odds/">
+              <span>
+                <strong>Calculadora de odds</strong>
+                <span>Converte odds e mostra a probabilidade implícita e a margem.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/ferramentas/verificar-entidade-cmvm-bdp/">
+              <span>
+                <strong>Verificar entidade na CMVM e no Banco de Portugal</strong>
+                <span>Pesquisa alertas públicos sobre entidades não autorizadas.</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="/ferramentas/tamanho-posicao-risco/">
+              <span>
+                <strong>Tamanho da posição e risco</strong>
+                <span>Calcula lotes e margem a partir do risco e do stop.</span>
               </span>
             </a>
           </li>

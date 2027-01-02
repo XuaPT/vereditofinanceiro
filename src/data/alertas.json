@@ -1,0 +1,38 @@
+{
+  "consulted": "02/01/2027",
+  "note": "Lista parcial, consultada a 02/01/2027. A CMVM diz que a lista publicada não é exaustiva. O Banco de Portugal publica cada aviso em página própria. A ausência nesta lista não significa que a entidade esteja autorizada.",
+  "sources": {
+    "cmvm": "https://investidor.cmvm.pt/PInvestidor/Content?Input=4153BA2B06FEB8B26CC1948BECA407989D789DB104259E8C09D7ECEB7901D0CB",
+    "bdp": "https://clientebancario.bportugal.pt/pt-pt/noticias",
+    "esma": "https://registers.esma.europa.eu/publication/"
+  },
+  "alerts": [
+    {"name": "Strategic Advisers", "date": "23/12/2026", "authority": "CMVM", "url": "https://investidor.cmvm.pt/PInvestidor/Content?Input=1851449E00E961CCF7B3053CD070DB259E3477B6313B397F374E932640E3DF56"},
+    {"name": "QuinasPro", "date": "16/12/2026", "authority": "CMVM", "url": "https://investidor.cmvm.pt/PInvestidor/Content?Input=9B9CC523824DEBB6E4DA3FAD1F6D5E473A478CC07274DE338A0039E8CD3E1399"},
+    {"name": "Nummvix", "date": "16/12/2026", "authority": "CMVM", "url": "https://investidor.cmvm.pt/PInvestidor/Content?Input=35FEA304F38215BE491E5CA6F485E7C86DE3F05BED31BFAFAF37554DB3CE20BC"},
+    {"name": "Maclear AG", "date": "16/12/2026", "authority": "CMVM", "url": "https://investidor.cmvm.pt/PInvestidor/Content?Input=46B0E356B81C0EDF1579C54B054667FBE5AB7E61A8F5A2D8D13DD4A2B51A8B64"},
+    {"name": "Alternative Invest", "date": "16/12/2026", "authority": "CMVM", "url": "https://investidor.cmvm.pt/PInvestidor/Content?Input=48AE0807E329EB37E8B3F4CE3B0D0D4B3DDF1A496B98223C32EE2B3D6E535467"},
+    {"name": "Zeyphurs", "date": "14/12/2026", "authority": "CMVM", "url": "https://investidor.cmvm.pt/PInvestidor/Content?Input=C6674A0D83790B376AA8B8B8E971871DFAE584CE234CAD7ED040BD910BF03116"},
+    {"name": "Vestre Capital", "date": "14/12/2026", "authority": "CMVM", "url": "https://investidor.cmvm.pt/PInvestidor/Content?Input=AEFD320420D673A148AEB1274B0751F1076D302B52CC2F01973ECA36D1EAE12B"},
+    {"name": "Rubizio", "date": "14/12/2026", "authority": "CMVM", "url": "https://investidor.cmvm.pt/PInvestidor/Content?Input=0A010D99FA7AD4B3F684C704C654BFB8F29E9200D455AB7235EF03F42BF5A211"},
+    {"name": "Orbisolyx", "date": "14/12/2026", "authority": "CMVM", "url": "https://investidor.cmvm.pt/PInvestidor/Content?Input=56D8B447E7B820858656D4B41513366AA617B8388F71ADF04A695E6753B2A664"},
+    {"name": "ActivTTa", "date": "02/12/2026", "authority": "CMVM", "url": "https://investidor.cmvm.pt/PInvestidor/Content?Input=80BA122D9E88AB655D84A544103F5A992FE1836CAAA70376F0DF647F5F0B5D21"},
+    {"name": "IronFX e Notesco (BVI) Limited", "date": "26/10/2026", "authority": "CMVM", "url": "https://investidor.cmvm.pt/PInvestidor/Content?Input=AFFA5A29CA2E234AB715867CDC606BD94BC309CF5A467145D717C223BA552707"},
+    {"name": "Zen Capital Markets / ZF Pro", "date": "10/09/2026", "authority": "CMVM", "url": "https://investidor.cmvm.pt/PInvestidor/Content?Input=D1DE74D2982F006B696A69349E49B4F00F23DC17ADDF5AC4B4151045A2FB539E"},
+    {"name": "TenoroX", "date": "10/09/2026", "authority": "CMVM", "url": "https://investidor.cmvm.pt/PInvestidor/Content?Input=792DF5A5068F8BFED6CACE932340BB35C9ECF94CB2AC6D934E112879CDD51374"},
+    {"name": "Iberex Markets", "date": "10/09/2026", "authority": "CMVM", "url": "https://investidor.cmvm.pt/PInvestidor/Content?Input=31250053A9A6F8804EEE732895A1FB487C4F7D023C8A9766D5EFB2611BE70CA8"},
+    {"name": "Vista Montorix", "date": "09/09/2026", "authority": "CMVM", "url": "https://investidor.cmvm.pt/PInvestidor/Content?Input=24CD37BA4A878F07CC48836A0CC8A0AF2E051F150F8DF332AAA4EEE3ACD8F380"},
+    {"name": "Aurora Global Pro", "date": "09/09/2026", "authority": "CMVM", "url": "https://investidor.cmvm.pt/PInvestidor/Content?Input=90689C8A43B3128977933022FA89103C186E6DF768F1515F70B0E1F0BF358381"},
+    {"name": "Neowintech", "date": "09/09/2026", "authority": "CMVM", "url": "https://investidor.cmvm.pt/PInvestidor/Content?Input=441968C0E052F7D9942F0A41B5AE85FC291BF1BDD0E67B94C6677653379491B4"},
+    {"name": "Seven Apex Capital", "date": "31/08/2026", "authority": "CMVM", "url": "https://investidor.cmvm.pt/PInvestidor/Content?Input=D9C761E71C9970B482A8C94064F78FC87F1A86034048DEEAF52C40EE59098B25"},
+    {"name": "WireBroker", "date": "31/08/2026", "authority": "CMVM", "url": "https://investidor.cmvm.pt/PInvestidor/Content?Input=3ABAE93546512D369B7DE0A5E91B5905F7CF00B3B5BE56C6D42B4DCC3DCDA8A4"},
+    {"name": "Onencore e BCG Investments Limited", "date": "23/06/2026", "authority": "CMVM", "url": "https://investidor.cmvm.pt/PInvestidor/Content?Input=CBA1C09EC4396D3C731F650CD06C9A3904FE481BC3972D68AA64A4B6C5FD7A48"},
+    {"name": "EiCrypto", "date": "09/12/2026", "authority": "Banco de Portugal", "url": "https://clientebancario.bportugal.pt/pt-pt/noticias/entidade-nao-habilitada-prestar-servicos-de-criptoativos-eicrypto-que-atua-atraves-do"},
+    {"name": "Crédito Leal", "date": "09/12/2026", "authority": "Banco de Portugal", "url": "https://clientebancario.bportugal.pt/pt-pt/noticias/entidade-nao-habilitada-conceder-credito-e-desenvolver-atividades-de-intermediacao-de-9"},
+    {"name": "José Filipe da Rocha Sousa", "date": "27/10/2026", "authority": "Banco de Portugal", "url": "https://clientebancario.bportugal.pt/pt-pt/noticias/entidade-nao-habilitada-desenvolver-servicos-de-concessao-de-credito-em-portugal-jose"},
+    {"name": "Vandevia", "date": "06/10/2026", "authority": "Banco de Portugal", "url": "https://clientebancario.bportugal.pt/pt-pt/noticias/entidade-nao-habilitada-conceder-credito-exercer-atividade-de-intermediacao-de-credito-ou"},
+    {"name": "Best Prime Solutions, Unipessoal, Lda.", "date": "24/09/2026", "authority": "Banco de Portugal", "url": "https://clientebancario.bportugal.pt/pt-pt/noticias/entidade-nao-habilitada-desenvolver-atividades-de-intermediacao-de-credito-e-de-0"},
+    {"name": "Financeira Zona e XNET BANCO", "date": "21/09/2026", "authority": "Banco de Portugal", "url": "https://clientebancario.bportugal.pt/pt-pt/noticias/entidade-nao-habilitada-desenvolver-servicos-de-concessao-de-credito-em-portugalfinanceira"},
+    {"name": "BANCO LUZ", "date": "16/09/2026", "authority": "Banco de Portugal", "url": "https://clientebancario.bportugal.pt/pt-pt/noticias/entidade-nao-habilitada-desenvolver-atividades-de-rececao-de-depositos-e-concessao-de-3"}
+  ]
+}

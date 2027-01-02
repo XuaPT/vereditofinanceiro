@@ -706,6 +706,14 @@ h1 {
   color: var(--heading);
 }
 
+.ferramenta-chart {
+  width: 100%;
+  height: auto;
+  margin-top: 12px;
+  background: #12151b;
+  border-radius: 12px;
+}
+
 .srij-banner {
   margin-bottom: 12px;
   padding: 14px 16px;

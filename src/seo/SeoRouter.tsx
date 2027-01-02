@@ -1,3 +1,4 @@
+import { extraToolRoutes } from "../FerramentasExtra";
 import { FerramentasRouter, setFerramentasServerPath } from "../FerramentasPages";
 import { GuiasRouter, setGuiasServerPath } from "../GuiasPages";
 import { LegalCheckPage, legalOperatorFromPath } from "../LegalCheckPage";
@@ -31,6 +32,10 @@ export function SeoRouter() {
     return <GuiasRouter />;
   }
   if (normalized === "/ferramentas" || normalized.startsWith("/ferramentas/")) {
+    const Extra = extraToolRoutes[normalized];
+    if (Extra) {
+      return Extra();
+    }
     return <FerramentasRouter />;
   }
   const operator = legalOperatorFromPath(path);
