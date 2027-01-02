@@ -8,11 +8,11 @@ export const site = {
   handle: "@vereditofinanceiro",
   contactEmail: "vereditofinanceiro@gmail.com",
   instagramUrl: "https://www.instagram.com/vereditofinanceiro/",
-  tiktokUrl: "https://www.tiktok.com/@vereditofinanceiro",
   xUrl: "https://x.com/vereditofinance",
+  pinterestUrl: "https://pt.pinterest.com/vereditofinanceiro/",
   instagramHandle: "@vereditofinanceiro",
-  tiktokHandle: "@vereditofinanceiro",
   xHandle: "@vereditofinance",
+  pinterestHandle: "vereditofinanceiro",
 } as const;
 
 export function contactMailto(): string {
