@@ -7,24 +7,24 @@ const copy = {
     title: "Contactos",
     intro: "Redes e email públicos do Veredito Financeiro.",
     instagram: "Instagram",
-    tiktok: "TikTok",
     x: "X",
+    pinterest: "Pinterest",
     email: "Email",
   },
   br: {
     title: "Contato",
     intro: "Redes e e-mail públicos do Veredito Financeiro.",
     instagram: "Instagram",
-    tiktok: "TikTok",
     x: "X",
+    pinterest: "Pinterest",
     email: "E-mail",
   },
   en: {
     title: "Contact",
     intro: "Public social profiles and email for Veredito Financeiro.",
     instagram: "Instagram",
-    tiktok: "TikTok",
     x: "X",
+    pinterest: "Pinterest",
     email: "Email",
   },
 } as const;
@@ -39,12 +39,12 @@ function InstagramIcon() {
   );
 }
 
-function TikTokIcon() {
+function PinterestIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <path
         fill="currentColor"
-        d="M14.2 3h2.3c.2 1.7 1.2 3.2 2.7 4.1v2.4a6.4 6.4 0 0 1-2.7-1.1v6.3A5.7 5.7 0 1 1 10.8 9v2.5a3.2 3.2 0 1 0 2.3 3.1V3Z"
+        d="M12 3.2A8.8 8.8 0 0 0 8.7 20c-.1-.8-.2-2 .1-2.9l1.1-4.5s-.3-.6-.3-1.4c0-1.3.8-2.3 1.7-2.3.8 0 1.2.6 1.2 1.3 0 .8-.5 2-.8 3.1-.2.9.5 1.7 1.4 1.7 1.7 0 2.8-2.2 2.8-4.8 0-2-1.4-3.5-3.9-3.5-2.8 0-4.6 2.1-4.6 4.5 0 .8.2 1.4.6 1.9.1.1.1.2.1.4l-.2.9c0 .3-.2.4-.5.2-1.3-.5-1.9-2-1.9-3.6 0-2.7 2.3-6 6.8-6 3.6 0 6 2.6 6 5.4 0 3.7-2.1 6.4-5.1 6.4-1 0-2-.5-2.3-1.2l-.6 2.4c-.2.8-.8 1.8-1.2 2.4A8.8 8.8 0 1 0 12 3.2Z"
       />
     </svg>
   );
@@ -79,17 +79,17 @@ const socialLinks = [
     external: true,
   },
   {
-    id: "tiktok",
-    href: site.tiktokUrl,
-    handle: site.tiktokHandle,
-    icon: TikTokIcon,
-    external: true,
-  },
-  {
     id: "x",
     href: site.xUrl,
     handle: site.xHandle,
     icon: XIcon,
+    external: true,
+  },
+  {
+    id: "pinterest",
+    href: site.pinterestUrl,
+    handle: site.pinterestHandle,
+    icon: PinterestIcon,
     external: true,
   },
 ] as const;
